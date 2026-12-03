@@ -257,3 +257,7 @@ hl.bind(mainMod .. " + CTRL + down",
 -- Captura de región con edición rápida (satty) y copia al portapapeles
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | satty -f -"),
     { description = "Captura de pantalla de región" })
+
+-- Lanzador de aplicaciones (Rofi)
+hl.bind("SUPER + U", hl.dsp.exec_cmd("rofi -show drun"),
+    { description = "Abrir lanzador de aplicaciones Rofi" })
