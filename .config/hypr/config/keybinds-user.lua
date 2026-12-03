@@ -2,13 +2,7 @@
 -- Hyprland 0.56+ / Lua
 
 -- Reemplazar atajos de Serpantinum
-hl.unbind("SUPER + F")
-hl.unbind("SUPER + E")
-hl.unbind("SUPER + H")
-hl.unbind("SUPER + SPACE")
-hl.unbind("SUPER + S")
-hl.unbind("SUPER + Q")
-hl.unbind("SUPER + SHIFT + D")
+
 
 -- Desactivar el movimiento predeterminado de ventanas
 -- con SUPER + SHIFT + número para los escritorios 1-5
@@ -38,11 +32,11 @@ hl.bind("CTRL + F7", hl.dsp.focus({ workspace = "7" }),
 -- Abrir aplicaciones
 hl.bind("SUPER + Insert", hl.dsp.exec_cmd("ghostty"),
     { description = "Abrir Ghostty" })
-hl.bind("SUPER + S", hl.dsp.exec_cmd("flatpak run com.spotify.Client"),
+hl.bind("SUPER + S", hl.dsp.exec_cmd("spotify-launcher"),
     { description = "Abrir Spotify" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"),
     { description = "Abrir Dolphin" })
-hl.bind("SUPER + H", hl.dsp.exec_cmd("brave-browser"),
+hl.bind("SUPER + H", hl.dsp.exec_cmd("brave"),
     { description = "Abrir Brave Browser" })
 --hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun"), { 
 --    description = "Abrir Rofi",
@@ -259,3 +253,7 @@ hl.bind(mainMod .. " + CTRL + up",
 hl.bind(mainMod .. " + CTRL + down",
     hl.dsp.exec_cmd("python3 ~/scripts/resize_window.py down"),
     { repeating = true })
+
+-- Captura de región con edición rápida (satty) y copia al portapapeles
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | satty -f -"),
+    { description = "Captura de pantalla de región" })
