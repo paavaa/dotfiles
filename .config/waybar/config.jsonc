@@ -1,33 +1,39 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
-  "margin-top": 6,
-  "margin-left": 8,
-  "margin-right": 8,
+  "height": 36,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
   "spacing": 0,
 
   "modules-left": [
-    "custom/arch",
+    "custom/mukade",
     "hyprland/workspaces",
-    "hyprland/window"
+    "hyprland/submap"
   ],
+
   "modules-center": [
+    "hyprland/window",
+    "custom/divider",
     "clock"
   ],
+
   "modules-right": [
-    "pulseaudio",
     "cpu",
     "memory",
     "temperature",
+    "pulseaudio",
     "network",
+    "custom/wallpaper",
     "custom/power"
   ],
 
-  "custom/arch": {
-    "format": "󰣇",
-    "tooltip": false,
-    "on-click": "ghostty"
+  "custom/mukade": {
+    "format": "蜈 1000-7",
+    "tooltip-format": "Kakuja Shell · Arch Linux\nClic izq: Terminal | Clic der: Cambiar wallpaper",
+    "on-click": "ghostty",
+    "on-click-right": "~/.local/bin/cycle-wallpaper.sh"
   },
 
   "hyprland/workspaces": {
@@ -36,78 +42,108 @@
     "all-outputs": true,
     "sort-by-number": true,
     "persistent-workspaces": {
-      "DP-1": [1, 2, 3, 4, 5]
+      "DP-1": [1, 2, 3, 4, 5, 6, 7, 8]
     },
     "format-icons": {
-      "1": "1",
-      "2": "2",
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "default": ""
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "default": "◈"
     }
+  },
+
+  "hyprland/submap": {
+    "format": "󰌌 {}",
+    "tooltip": false
   },
 
   "hyprland/window": {
     "format": "{class}",
-    "max-length": 28,
+    "max-length": 24,
     "separate-outputs": true,
     "rewrite": {
-      "": "escritorio"
+      "com.mitchellh.ghostty": "󰊠 ghostty",
+      "brave-browser": "󰖟 brave",
+      "steam": "󰓓 steam",
+      "vlc": "󰕼 vlc",
+      "org.gnome.Loupe": "󰋩 fotos",
+      "org.openrgb.OpenRGB": "󰌌 openrgb",
+      "": "󰣇 escritorio"
     }
   },
 
+  "custom/divider": {
+    "format": "✦",
+    "tooltip": false
+  },
+
   "clock": {
-    "format": "{:%H:%M  │  %a %d %b}",
+    "format": "󰥔 {:%H:%M  ·  %a %d %b}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
+      "weeks-pos": "right",
       "format": {
-        "months": "<span color='#e01b24'><b>{}</b></span>",
-        "today": "<span color='#e01b24'><b><u>{}</u></b></span>"
+        "months": "<span color='#F4F4F8'><b>{}</b></span>",
+        "days": "<span color='#A19EB8'>{}</span>",
+        "weeks": "<span color='#8B5CF6'><b>S{}</b></span>",
+        "weekdays": "<span color='#8B5CF6'><b>{}</b></span>",
+        "today": "<span color='#E61938'><b><u>{}</u></b></span>"
       }
     }
   },
 
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 mute",
-    "format-icons": {
-      "default": ["󰕿", "󰖀", "󰕾"]
-    },
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
-    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-  },
-
   "cpu": {
-    "interval": 2,
-    "format": " {usage}%"
+    "interval": 3,
+    "format": " {usage}%",
+    "tooltip": true
   },
 
   "memory": {
-    "interval": 5,
-    "format": " {used:0.1f}G"
+    "interval": 3,
+    "format": " {used:0.1f}G",
+    "tooltip-format": "RAM: {used:0.2f} GiB / {total:0.2f} GiB ({percentage}%)"
   },
 
   "temperature": {
-    "critical-threshold": 82,
-    "format": " {temperatureC}°"
+    "interval": 3,
+    "critical-threshold": 80,
+    "format": " {temperatureC}°",
+    "format-critical": "󰸁 {temperatureC}°"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 mute",
+    "format-icons": {
+      "default": ["", "", ""]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
   },
 
   "network": {
-    "format-ethernet": "󰈀 eth",
-    "format-wifi": "󰖩 {signalStrength}%",
+    "interval": 2,
+    "format-ethernet": "󰈀 {bandwidthDownBits}",
+    "format-wifi": "󰤨 {essid}",
     "format-disconnected": "󰤭 off",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}"
+  },
+
+  "custom/wallpaper": {
+    "format": "󰸉",
+    "tooltip-format": "Rotar wallpaper (awww)",
+    "on-click": "~/.local/bin/cycle-wallpaper.sh"
   },
 
   "custom/power": {
     "format": "⏻",
-    "tooltip-format": "Clic izquierdo: Reiniciar | Clic derecho: Apagar",
-    "on-click": "systemctl reboot",
-    "on-click-right": "systemctl poweroff"
+    "tooltip-format": "Apagar sistema",
+    "on-click": "systemctl poweroff"
   }
 }

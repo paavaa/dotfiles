@@ -27,6 +27,8 @@ hl.bind("CTRL + F6", hl.dsp.focus({ workspace = "6" }),
     { description = "Cambiar al escritorio 6" })
 hl.bind("CTRL + F7", hl.dsp.focus({ workspace = "7" }),
     { description = "Cambiar al escritorio 7" })
+hl.bind("CTRL + F8", hl.dsp.focus({ workspace = "8" }),
+    { description = "Cambiar al escritorio 8" })
 
 
 -- Abrir aplicaciones
@@ -136,14 +138,8 @@ end, { description = "Mostrar/ocultar escritorio" })
 
 
 -- Captura de pantalla con Satty
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[
-    mkdir -p "$HOME/Pictures/Screenshots" &&
-    grim -g "$(slurp)" -t ppm - |
-    satty --filename - \
-        --copy-command wl-copy \
-        --output-filename "$HOME/Pictures/Screenshots/satty-%Y%m%d-%H%M%S.png"
-]]), {
-    description = "Captura de pantalla con Satty"
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[mkdir -p "$HOME/Imágenes/Screenshots" && FILE="$HOME/Imágenes/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png" && grim -g "$(slurp -d)" "$FILE" && wl-copy < "$FILE" && notify-send "Captura lista" "Copiada al portapapeles y guardada"]]), {
+    description = "Captura de región silenciosa"
 })
 
 

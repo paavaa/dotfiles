@@ -1,5 +1,16 @@
+@define-color bg_void rgba(11, 10, 15, 0.90);
+@define-color bg_plate #171422;
+@define-color bg_hover #231E34;
+@define-color crimson #E61938;
+@define-color crimson_glow rgba(230, 25, 56, 0.32);
+@define-color violet #8B5CF6;
+@define-color violet_soft rgba(139, 92, 246, 0.24);
+@define-color text_main #F4F4F8;
+@define-color text_muted #7E7A94;
+@define-color border_duotone rgba(139, 92, 246, 0.30);
+
 * {
-  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-family: "JetBrainsMono Nerd Font", "CaskaydiaCove Nerd Font", "Noto Sans CJK JP", sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   border: none;
@@ -9,107 +20,198 @@
 
 window#waybar {
   background: transparent;
-  color: #e6e8ee;
+  color: @text_main;
 }
 
+/* Islas principales */
 .modules-left,
 .modules-center,
 .modules-right {
-  background: rgba(13, 14, 18, 0.90);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: @bg_void;
+  border: 1px solid @border_duotone;
   border-radius: 12px;
-  padding: 2px 8px;
+  padding: 3px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
-.modules-center {
-  border-color: rgba(224, 27, 36, 0.35);
-  padding: 2px 14px;
+/* Emblema Mukade 1000-7 */
+#custom-mukade {
+  background: linear-gradient(135deg, @crimson 0%, #990F24 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  padding: 2px 11px;
+  margin-right: 6px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px @crimson_glow;
+  transition: all 0.25s ease;
 }
 
-#custom-arch {
-  color: #e01b24;
-  font-size: 15px;
-  padding: 0 10px 0 6px;
+#custom-mukade:hover {
+  background: linear-gradient(135deg, #FF2446 0%, @violet 100%);
 }
 
+/* Segmentos articulados del ciempiés (8 escritorios) */
 #workspaces {
+  background: @bg_plate;
+  border-radius: 8px;
   padding: 2px 4px;
 }
 
 #workspaces button {
-  color: #6c7280;
+  color: @text_muted;
   background: transparent;
-  border-radius: 8px;
-  padding: 2px 8px;
+  padding: 1px 8px;
   margin: 0 2px;
-  transition: all 0.15s ease;
+  border-radius: 6px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Escritorios con ventanas abiertas (aura violeta) */
+#workspaces button:not(.empty) {
+  color: @text_main;
+  border-bottom: 2px solid @violet;
 }
 
 #workspaces button:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+  background: @bg_hover;
+  color: #FFFFFF;
 }
 
-#workspaces button.occupied {
-  color: #c5cad6;
-}
-
+/* Cabeza / Segmento activo del ciempiés (carmesí kakugan) */
 #workspaces button.active {
-  color: #ffffff;
-  background: #e01b24;
-  box-shadow: 0 0 8px rgba(224, 27, 36, 0.45);
+  background: linear-gradient(135deg, @crimson 0%, #B8122B 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  padding: 1px 14px;
+  border-bottom: 2px solid #FF6B81;
+  box-shadow: 0 0 10px @crimson_glow;
 }
 
-#window {
-  color: #8f96a3;
-  font-weight: 500;
-  padding: 0 10px 0 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+#submap {
+  background: @violet_soft;
+  color: @violet;
+  padding: 2px 8px;
   margin-left: 6px;
+  border-radius: 6px;
+}
+
+/* Isla Central: Ventana activa + Flor de licoris + Reloj */
+#window {
+  color: @text_main;
+  padding: 2px 10px;
+}
+
+#custom-divider {
+  color: @crimson;
+  font-size: 13px;
+  padding: 0 4px;
 }
 
 #clock {
-  color: #f2f4f8;
-  letter-spacing: 0.3px;
+  color: #EDE9FE;
+  background: @bg_plate;
+  padding: 2px 11px;
+  margin-left: 4px;
+  border-radius: 8px;
+  border-left: 2px solid @violet;
 }
 
-#pulseaudio,
+/* Isla Derecha: Telemetría agrupada */
 #cpu,
 #memory,
 #temperature,
-#network,
-#custom-power {
-  padding: 0 9px;
-  color: #cfd4df;
+#pulseaudio,
+#network {
+  background: @bg_plate;
+  padding: 2px 9px;
+  margin: 0 2px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+}
+
+#cpu {
+  color: #C4B5FD;
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
+  margin-right: 1px;
+}
+
+#memory {
+  color: #DDD6FE;
+  border-radius: 2px;
+  margin-left: 1px;
+  margin-right: 1px;
+}
+
+#temperature {
+  color: #F4F4F8;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+  margin-left: 1px;
+  margin-right: 6px;
+}
+
+#temperature.critical {
+  background: @crimson;
+  color: #FFFFFF;
 }
 
 #pulseaudio {
-  color: #f0f2f7;
+  color: @violet;
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
+  margin-right: 1px;
 }
 
 #pulseaudio.muted {
-  color: #6c7280;
+  color: @text_muted;
 }
 
-#temperature.critical,
+#network {
+  color: #E2E8F0;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+  margin-left: 1px;
+  margin-right: 6px;
+}
+
 #network.disconnected {
-  color: #e01b24;
+  color: @crimson;
+}
+
+#custom-wallpaper {
+  background: @violet_soft;
+  color: #C4B5FD;
+  padding: 2px 9px;
+  margin-right: 4px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+}
+
+#custom-wallpaper:hover {
+  background: @violet;
+  color: #FFFFFF;
 }
 
 #custom-power {
-  color: #e01b24;
-  padding-left: 10px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  margin-left: 2px;
+  background: rgba(230, 25, 56, 0.18);
+  color: @crimson;
+  padding: 2px 10px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
 }
 
 #custom-power:hover {
-  color: #ff4d56;
+  background: @crimson;
+  color: #FFFFFF;
+  box-shadow: 0 0 10px @crimson_glow;
 }
 
 tooltip {
-  background: rgba(13, 14, 18, 0.96);
-  border: 1px solid #e01b24;
+  background: #0E0C14;
+  border: 1px solid @crimson;
   border-radius: 10px;
-  color: #e6e8ee;
+  color: @text_main;
 }
