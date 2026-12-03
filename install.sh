@@ -17,6 +17,7 @@ link_item() {
 
 link_item "$DOTFILES_DIR/.config/hypr" "$HOME/.config/hypr"
 link_item "$DOTFILES_DIR/.config/ghostty" "$HOME/.config/ghostty"
+link_item "$DOTFILES_DIR/.config/waybar" "$HOME/.config/waybar"
 link_item "$DOTFILES_DIR/scripts" "$HOME/scripts"
 link_item "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 
