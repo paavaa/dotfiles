@@ -1,11 +1,11 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "margin-top": 8,
-  "margin-left": 10,
-  "margin-right": 10,
-  "spacing": 8,
+  "height": 34,
+  "margin-top": 7,
+  "margin-left": 9,
+  "margin-right": 9,
+  "spacing": 7,
   "modules-left": [
     "custom/centipede",
     "hyprland/workspaces"
@@ -64,7 +64,7 @@
     "max-length": 26,
     "separate-outputs": true,
     "rewrite": {
-      "brave-browser": "<span font_family='Font Awesome 7 Brands'></span>  Brave",
+      "brave-browser": "಄  Brave",
       "Brave-browser": "<span font_family='Font Awesome 7 Brands'></span>  Brave",
       "com.mitchellh.ghostty": "󰆍  Ghostty",
       "ghostty": "󰆍  Ghostty",
@@ -124,7 +124,7 @@
   },
   "tray": {
     "icon-size": 15,
-    "spacing": 8
+    "spacing": 7
   },
   "custom/wallpaper": {
     "format": "󰸉",

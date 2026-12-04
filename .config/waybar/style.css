@@ -1,8 +1,8 @@
 @import "colors.css";
 
 * {
-    font-family: "Comfortaa", "Inter", "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 12.5px;
+    font-family: sans-serif, "JetBrainsMono Nerd Font";
+    font-size: 11px;
     font-weight: 600;
     min-height: 0;
 }
@@ -18,19 +18,19 @@ window#waybar {
 .modules-right {
     background-color: alpha(@tg_surface, 0.90);
     border: 1px solid alpha(@tg_outline, 0.32);
-    border-radius: 12px;
-    padding: 3px 6px;
+    border-radius: 11px;
+    padding: 3px 5px;
 }
 
 /* Píldora de identidad 1000-7 */
 #custom-centipede {
-    font-family: "Comfortaa", "JetBrainsMono Nerd Font", sans-serif;
+    font-family: sans-serif, "JetBrainsMono Nerd Font";
     font-weight: 800;
     color: #FFF1F4;
     background-color: @tg_red;
-    border-radius: 8px;
-    padding: 2px 11px;
-    margin-right: 6px;
+    border-radius: 7px;
+    padding: 2px 10px;
+    margin-right: 5px;
 }
 
 #custom-centipede:hover {
@@ -44,13 +44,13 @@ window#waybar {
 
 #workspaces button {
     font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
-    font-size: 13.5px;
+    font-size: 12px;
     background: transparent;
     color: alpha(@tg_muted, 0.55);
     border: 1px solid transparent;
-    border-radius: 8px;
-    min-width: 24px;
-    padding: 2px 9px;
+    border-radius: 7px;
+    min-width: 22px;
+    padding: 2px 8px;
     margin: 0 2px;
     transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
@@ -82,12 +82,12 @@ window#waybar {
 /* Isla Central */
 #window {
     color: @tg_fg;
-    padding: 2px 12px;
+    padding: 2px 11px;
 }
 
 #clock {
     color: @tg_cyan;
-    padding: 2px 12px;
+    padding: 2px 11px;
     border-left: 1px solid alpha(@tg_outline, 0.35);
 }
 
@@ -95,16 +95,16 @@ window#waybar {
 #cpu,
 #memory,
 #network {
-    padding: 2px 12px;
+    padding: 2px 11px;
     margin: 0 2px;
 }
 
 #pulseaudio {
-    padding: 2px 9px;
+    padding: 2px 8px;
 }
 
 #tray {
-    padding: 2px 8px;
+    padding: 2px 7px;
 }
 
 #cpu,
@@ -128,9 +128,9 @@ window#waybar {
 #custom-wallpaper {
     background-color: alpha(@tg_cyan, 0.14);
     color: @tg_cyan;
-    border-radius: 8px;
-    padding: 2px 10px;
-    margin-left: 6px;
+    border-radius: 7px;
+    padding: 2px 9px;
+    margin-left: 5px;
     margin-right: 4px;
     transition: background-color 0.14s ease, color 0.14s ease;
 }
@@ -143,8 +143,8 @@ window#waybar {
 #custom-power {
     background-color: alpha(@tg_red, 0.18);
     color: @tg_red;
-    border-radius: 8px;
-    padding: 2px 10px;
+    border-radius: 7px;
+    padding: 2px 9px;
     transition: background-color 0.14s ease, color 0.14s ease;
 }
 
@@ -157,5 +157,5 @@ tooltip {
     background-color: @tg_surface;
     color: @tg_fg;
     border: 1px solid @tg_red;
-    border-radius: 9px;
+    border-radius: 8px;
 }
