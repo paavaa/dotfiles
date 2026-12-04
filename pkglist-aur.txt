@@ -1,0 +1,5 @@
+brave-bin
+quickshell-git
+ttf-comfortaa
+yay-bin
+yay-bin-debug

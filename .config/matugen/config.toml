@@ -1,0 +1,13 @@
+
+[config.custom_colors]
+ghoul_red = { color = "#C51F4D", blend = false }
+ice_cyan = { color = "#58DFFF", blend = false }
+
+[templates.waybar]
+input_path = '~/.config/matugen/templates/waybar.css'
+output_path = '~/.config/waybar/colors.css'
+post_hook = 'pkill -SIGUSR2 waybar'
+
+[templates.quickshell]
+input_path = '~/.config/matugen/templates/quickshell-colors.json'
+output_path = '~/.cache/quickshell/matugen.json'

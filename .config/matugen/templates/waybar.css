@@ -1,0 +1,7 @@
+@define-color tg_surface {{colors.surface.dark.hex}};
+@define-color tg_fg {{colors.on_surface.dark.hex}};
+@define-color tg_muted {{colors.on_surface_variant.dark.hex}};
+@define-color tg_outline {{colors.outline.dark.hex}};
+
+@define-color tg_red #C51F4D;
+@define-color tg_cyan #58DFFF;

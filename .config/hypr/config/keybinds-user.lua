@@ -251,9 +251,20 @@ hl.bind(mainMod .. " + CTRL + down",
     { repeating = true })
 
 -- Captura de región con edición rápida (satty) y copia al portapapeles
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | satty -f -"),
-    { description = "Captura de pantalla de región" })
 
 -- Lanzador de aplicaciones (Rofi)
 hl.bind("SUPER + U", hl.dsp.exec_cmd("rofi -show drun"),
     { description = "Abrir lanzador de aplicaciones Rofi" })
+
+-- Atajos IPC de Lucid Shell
+hl.unbind("SUPER + SPACE")
+hl.unbind("SUPER + W")
+
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c lucid ipc call launcher toggle"),
+    { description = "Lanzador de aplicaciones (Lucid)" })
+hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("qs -c lucid ipc call launcher wallpaper"),
+    { description = "Selector de fondos (Lucid)" })
+hl.bind("SUPER + W", hl.dsp.exec_cmd("qs -c lucid ipc call workspaces toggle"),
+    { description = "Vista general de escritorios (Lucid)" })
+hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("qs -c lucid ipc call session toggle"),
+    { description = "Menú de sesión (Lucid)" })
