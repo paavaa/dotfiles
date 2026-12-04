@@ -168,10 +168,7 @@ for i = 1, 10 do
     hl.unbind("SUPER + SHIFT + " .. key)
 end
 
--- Mantener el lanzador de Serpantinum en SUPER + U
-hl.bind(mainMod .. " + U",
-    hl.dsp.exec_cmd("serpantinum msg toggle launcher"),
-    { description = "Abrir lanzador de Serpantinum" })
+
 
 -- Workspaces: configuración original del repositorio
 hl.bind(mainMod .. " + Z",
@@ -253,7 +250,7 @@ hl.bind(mainMod .. " + CTRL + down",
 -- Captura de región con edición rápida (satty) y copia al portapapeles
 
 -- Lanzador de aplicaciones (Rofi)
-hl.bind("SUPER + U", hl.dsp.exec_cmd("rofi -show drun"),
+hl.bind("SUPER + U", hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/launchers/type-2/launcher.sh"),
     { description = "Abrir lanzador de aplicaciones Rofi" })
 
 -- Atajos IPC de Lucid Shell
