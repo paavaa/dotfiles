@@ -1,217 +1,161 @@
-@define-color bg_void rgba(11, 10, 15, 0.90);
-@define-color bg_plate #171422;
-@define-color bg_hover #231E34;
-@define-color crimson #E61938;
-@define-color crimson_glow rgba(230, 25, 56, 0.32);
-@define-color violet #8B5CF6;
-@define-color violet_soft rgba(139, 92, 246, 0.24);
-@define-color text_main #F4F4F8;
-@define-color text_muted #7E7A94;
-@define-color border_duotone rgba(139, 92, 246, 0.30);
+@import "colors.css";
 
 * {
-  font-family: "JetBrainsMono Nerd Font", "CaskaydiaCove Nerd Font", "Noto Sans CJK JP", sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  border: none;
-  border-radius: 0;
-  min-height: 0;
+    font-family: "Comfortaa", "Inter", "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 0;
 }
 
 window#waybar {
-  background: transparent;
-  color: @text_main;
+    background: transparent;
+    color: @tg_fg;
 }
 
-/* Islas principales */
+/* Tres islas flotantes con colores dinámicos de Matugen */
 .modules-left,
 .modules-center,
 .modules-right {
-  background: @bg_void;
-  border: 1px solid @border_duotone;
-  border-radius: 12px;
-  padding: 3px 6px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    background-color: alpha(@tg_surface, 0.90);
+    border: 1px solid alpha(@tg_outline, 0.32);
+    border-radius: 12px;
+    padding: 3px 6px;
 }
 
-/* Emblema Mukade 1000-7 */
-#custom-mukade {
-  background: linear-gradient(135deg, @crimson 0%, #990F24 100%);
-  color: #FFFFFF;
-  font-weight: 800;
-  padding: 2px 11px;
-  margin-right: 6px;
-  border-radius: 8px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 0 10px @crimson_glow;
-  transition: all 0.25s ease;
+/* Píldora de identidad 1000-7 */
+#custom-centipede {
+    font-family: "Comfortaa", "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: 800;
+    color: #FFF1F4;
+    background-color: @tg_red;
+    border-radius: 8px;
+    padding: 2px 11px;
+    margin-right: 6px;
 }
 
-#custom-mukade:hover {
-  background: linear-gradient(135deg, #FF2446 0%, @violet 100%);
+#custom-centipede:hover {
+    background-color: shade(@tg_red, 1.12);
 }
 
-/* Segmentos articulados del ciempiés (8 escritorios) */
+/* Escritorios centrados */
 #workspaces {
-  background: @bg_plate;
-  border-radius: 8px;
-  padding: 2px 4px;
+    padding: 0 2px;
 }
 
 #workspaces button {
-  color: @text_muted;
-  background: transparent;
-  padding: 1px 8px;
-  margin: 0 2px;
-  border-radius: 6px;
-  border-bottom: 2px solid transparent;
-  transition: all 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13.5px;
+    background: transparent;
+    color: alpha(@tg_muted, 0.55);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    min-width: 24px;
+    padding: 2px 9px;
+    margin: 0 2px;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-/* Escritorios con ventanas abiertas (aura violeta) */
-#workspaces button:not(.empty) {
-  color: @text_main;
-  border-bottom: 2px solid @violet;
+#workspaces button label {
+    padding: 0;
+    margin: 0;
+}
+
+/* Escritorios con ventanas abiertas (cian kakugan) */
+#workspaces button:not(.empty):not(.active) {
+    background-color: alpha(@tg_cyan, 0.08);
+    color: @tg_cyan;
+    border: 1px solid alpha(@tg_cyan, 0.22);
+}
+
+/* Escritorio activo (rojo ghoul) */
+#workspaces button.active {
+    background-color: alpha(@tg_red, 0.22);
+    color: @tg_red;
+    border: 1px solid alpha(@tg_red, 0.65);
 }
 
 #workspaces button:hover {
-  background: @bg_hover;
-  color: #FFFFFF;
+    background-color: alpha(@tg_cyan, 0.18);
+    color: @tg_fg;
 }
 
-/* Cabeza / Segmento activo del ciempiés (carmesí kakugan) */
-#workspaces button.active {
-  background: linear-gradient(135deg, @crimson 0%, #B8122B 100%);
-  color: #FFFFFF;
-  font-weight: 800;
-  padding: 1px 14px;
-  border-bottom: 2px solid #FF6B81;
-  box-shadow: 0 0 10px @crimson_glow;
-}
-
-#submap {
-  background: @violet_soft;
-  color: @violet;
-  padding: 2px 8px;
-  margin-left: 6px;
-  border-radius: 6px;
-}
-
-/* Isla Central: Ventana activa + Flor de licoris + Reloj */
+/* Isla Central */
 #window {
-  color: @text_main;
-  padding: 2px 10px;
-}
-
-#custom-divider {
-  color: @crimson;
-  font-size: 13px;
-  padding: 0 4px;
+    color: @tg_fg;
+    padding: 2px 12px;
 }
 
 #clock {
-  color: #EDE9FE;
-  background: @bg_plate;
-  padding: 2px 11px;
-  margin-left: 4px;
-  border-radius: 8px;
-  border-left: 2px solid @violet;
+    color: @tg_cyan;
+    padding: 2px 12px;
+    border-left: 1px solid alpha(@tg_outline, 0.35);
 }
 
-/* Isla Derecha: Telemetría agrupada */
+/* Isla Derecha */
 #cpu,
 #memory,
-#temperature,
-#pulseaudio,
 #network {
-  background: @bg_plate;
-  padding: 2px 9px;
-  margin: 0 2px;
-  border-radius: 7px;
-  transition: all 0.2s ease;
-}
-
-#cpu {
-  color: #C4B5FD;
-  border-top-right-radius: 2px;
-  border-bottom-right-radius: 2px;
-  margin-right: 1px;
-}
-
-#memory {
-  color: #DDD6FE;
-  border-radius: 2px;
-  margin-left: 1px;
-  margin-right: 1px;
-}
-
-#temperature {
-  color: #F4F4F8;
-  border-top-left-radius: 2px;
-  border-bottom-left-radius: 2px;
-  margin-left: 1px;
-  margin-right: 6px;
-}
-
-#temperature.critical {
-  background: @crimson;
-  color: #FFFFFF;
+    padding: 2px 12px;
+    margin: 0 2px;
 }
 
 #pulseaudio {
-  color: @violet;
-  border-top-right-radius: 2px;
-  border-bottom-right-radius: 2px;
-  margin-right: 1px;
+    padding: 2px 9px;
+}
+
+#tray {
+    padding: 2px 8px;
+}
+
+#cpu,
+#network {
+    color: @tg_cyan;
+}
+
+#memory {
+    color: @tg_fg;
+}
+
+#pulseaudio {
+    color: @tg_red;
 }
 
 #pulseaudio.muted {
-  color: @text_muted;
+    color: @tg_muted;
 }
 
-#network {
-  color: #E2E8F0;
-  border-top-left-radius: 2px;
-  border-bottom-left-radius: 2px;
-  margin-left: 1px;
-  margin-right: 6px;
-}
-
-#network.disconnected {
-  color: @crimson;
-}
-
+/* Botón de wallpaper y apagado */
 #custom-wallpaper {
-  background: @violet_soft;
-  color: #C4B5FD;
-  padding: 2px 9px;
-  margin-right: 4px;
-  border-radius: 7px;
-  transition: all 0.2s ease;
+    background-color: alpha(@tg_cyan, 0.14);
+    color: @tg_cyan;
+    border-radius: 8px;
+    padding: 2px 10px;
+    margin-left: 6px;
+    margin-right: 4px;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 #custom-wallpaper:hover {
-  background: @violet;
-  color: #FFFFFF;
+    background-color: @tg_cyan;
+    color: #0B0E11;
 }
 
 #custom-power {
-  background: rgba(230, 25, 56, 0.18);
-  color: @crimson;
-  padding: 2px 10px;
-  border-radius: 7px;
-  transition: all 0.2s ease;
+    background-color: alpha(@tg_red, 0.18);
+    color: @tg_red;
+    border-radius: 8px;
+    padding: 2px 10px;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 #custom-power:hover {
-  background: @crimson;
-  color: #FFFFFF;
-  box-shadow: 0 0 10px @crimson_glow;
+    background-color: @tg_red;
+    color: #FFF1F4;
 }
 
 tooltip {
-  background: #0E0C14;
-  border: 1px solid @crimson;
-  border-radius: 10px;
-  color: @text_main;
+    background-color: @tg_surface;
+    color: @tg_fg;
+    border: 1px solid @tg_red;
+    border-radius: 9px;
 }

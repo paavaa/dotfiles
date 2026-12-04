@@ -1,1 +1,0 @@
-../../../quickshell/lucid/support/wallpaper/set-wallpaper.sh

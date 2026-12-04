@@ -1,149 +1,139 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 36,
+  "height": 38,
   "margin-top": 8,
   "margin-left": 10,
   "margin-right": 10,
-  "spacing": 0,
-
+  "spacing": 8,
   "modules-left": [
-    "custom/mukade",
-    "hyprland/workspaces",
-    "hyprland/submap"
+    "custom/centipede",
+    "hyprland/workspaces"
   ],
-
   "modules-center": [
     "hyprland/window",
-    "custom/divider",
     "clock"
   ],
-
   "modules-right": [
     "cpu",
     "memory",
-    "temperature",
     "pulseaudio",
     "network",
+    "tray",
     "custom/wallpaper",
     "custom/power"
   ],
-
-  "custom/mukade": {
-    "format": "蜈 1000-7",
-    "tooltip-format": "Kakuja Shell · Arch Linux\nClic izq: Terminal | Clic der: Cambiar wallpaper",
-    "on-click": "ghostty",
-    "on-click-right": "~/.local/bin/cycle-wallpaper.sh"
+  "custom/centipede": {
+    "format": "1000−7",
+    "tooltip-format": "Abrir terminal (Ghostty)",
+    "on-click": "ghostty"
   },
-
   "hyprland/workspaces": {
     "format": "{icon}",
-    "on-click": "activate",
-    "all-outputs": true,
-    "sort-by-number": true,
-    "persistent-workspaces": {
-      "DP-1": [1, 2, 3, 4, 5, 6, 7, 8]
-    },
     "format-icons": {
-      "1": "一",
-      "2": "二",
-      "3": "三",
-      "4": "四",
-      "5": "五",
-      "6": "六",
-      "7": "七",
-      "8": "八",
-      "default": "◈"
-    }
-  },
-
-  "hyprland/submap": {
-    "format": "󰌌 {}",
+      "1": "<span font_family='Font Awesome 7 Brands'></span>",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": "",
+      "6": "󰉋",
+      "7": "󰎇",
+      "8": "󰏘",
+      "default": "󰑓"
+    },
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "sort-by": "number",
+    "all-outputs": false,
+    "show-special": false,
+    "on-click": "activate",
     "tooltip": false
   },
-
   "hyprland/window": {
     "format": "{class}",
-    "max-length": 24,
+    "max-length": 26,
     "separate-outputs": true,
     "rewrite": {
-      "com.mitchellh.ghostty": "󰊠 ghostty",
-      "brave-browser": "󰖟 brave",
-      "steam": "󰓓 steam",
-      "vlc": "󰕼 vlc",
-      "org.gnome.Loupe": "󰋩 fotos",
-      "org.openrgb.OpenRGB": "󰌌 openrgb",
-      "": "󰣇 escritorio"
+      "brave-browser": "<span font_family='Font Awesome 7 Brands'></span>  Brave",
+      "Brave-browser": "<span font_family='Font Awesome 7 Brands'></span>  Brave",
+      "com.mitchellh.ghostty": "󰆍  Ghostty",
+      "ghostty": "󰆍  Ghostty",
+      "discord": "  Discord",
+      "Spotify": "  Spotify",
+      "spotify": "  Spotify",
+      "steam": "  Steam",
+      "vlc": "󰕼  VLC",
+      "org.gnome.Loupe": "󰋩  Fotos",
+      "org.openrgb.OpenRGB": "󰌌  OpenRGB",
+      "": "󰣇  Escritorio"
     }
   },
-
-  "custom/divider": {
-    "format": "✦",
-    "tooltip": false
-  },
-
   "clock": {
-    "format": "󰥔 {:%H:%M  ·  %a %d %b}",
+    "format": "󰥔  {:%H:%M}  ·  {:%a %d %b}",
+    "interval": 30,
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
       "weeks-pos": "right",
       "format": {
         "months": "<span color='#F4F4F8'><b>{}</b></span>",
-        "days": "<span color='#A19EB8'>{}</span>",
-        "weeks": "<span color='#8B5CF6'><b>S{}</b></span>",
-        "weekdays": "<span color='#8B5CF6'><b>{}</b></span>",
-        "today": "<span color='#E61938'><b><u>{}</u></b></span>"
+        "days": "<span color='#B8C0CC'>{}</span>",
+        "weeks": "<span color='#58DFFF'><b>S{}</b></span>",
+        "weekdays": "<span color='#58DFFF'><b>{}</b></span>",
+        "today": "<span color='#C51F4D'><b><u>{}</u></b></span>"
       }
     }
   },
-
   "cpu": {
-    "interval": 3,
-    "format": " {usage}%",
-    "tooltip": true
+    "format": "  {usage}%",
+    "interval": 2
   },
-
   "memory": {
-    "interval": 3,
-    "format": " {used:0.1f}G",
-    "tooltip-format": "RAM: {used:0.2f} GiB / {total:0.2f} GiB ({percentage}%)"
+    "format": "  {used:0.1f}G",
+    "interval": 4
   },
-
-  "temperature": {
-    "interval": 3,
-    "critical-threshold": 80,
-    "format": " {temperatureC}°",
-    "format-critical": "󰸁 {temperatureC}°"
-  },
-
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "󰝟 mute",
+    "format-muted": "󰖁 mute",
     "format-icons": {
-      "default": ["", "", ""]
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
     },
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },
-
   "network": {
-    "interval": 2,
-    "format-ethernet": "󰈀 {bandwidthDownBits}",
-    "format-wifi": "󰤨 {essid}",
-    "format-disconnected": "󰤭 off",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}"
+    "format-wifi": "󰖩  {essid}",
+    "format-ethernet": "󰈀  eth",
+    "format-disconnected": "󰖪  off",
+    "tooltip-format": "{ifname}\n{ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
+    "interval": 3
   },
-
+  "tray": {
+    "icon-size": 15,
+    "spacing": 8
+  },
   "custom/wallpaper": {
     "format": "󰸉",
-    "tooltip-format": "Rotar wallpaper (awww)",
+    "tooltip-format": "Cambiar wallpaper (awww + Matugen)",
     "on-click": "~/.local/bin/cycle-wallpaper.sh"
   },
-
   "custom/power": {
     "format": "⏻",
-    "tooltip-format": "Apagar sistema",
-    "on-click": "systemctl poweroff"
+    "tooltip-format": "Apagar / Menú de energía",
+    "on-click": "command -v wlogout >/dev/null && wlogout || systemctl poweroff"
   }
 }
