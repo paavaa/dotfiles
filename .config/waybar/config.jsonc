@@ -31,7 +31,7 @@
   "hyprland/workspaces": {
     "format": "{icon}",
     "format-icons": {
-      "1": "<span font_family='Font Awesome 7 Brands'></span>",
+      "1": "",
       "2": "",
       "3": "",
       "4": "",
@@ -64,8 +64,8 @@
     "max-length": 26,
     "separate-outputs": true,
     "rewrite": {
-      "brave-browser": "಄  Brave",
-      "Brave-browser": "<span font_family='Font Awesome 7 Brands'></span>  Brave",
+      "brave-browser": "  Brave",
+      "Brave-browser": "  Brave",
       "com.mitchellh.ghostty": "󰆍  Ghostty",
       "ghostty": "󰆍  Ghostty",
       "discord": "  Discord",
