@@ -1,161 +1,205 @@
 @import "colors.css";
 
+@define-color hud_bg          alpha(@tg_surface, 0.88);
+@define-color hud_box         #16141F;
+@define-color hud_slate       #232030;
+@define-color hud_border      #3E3A52;
+@define-color hud_muted_lav   #A69EC4;
+@define-color hud_soft_pill   #B5AED1;
+@define-color hud_amber       #FFB84D;
+@define-color hud_emerald     #3DDC97;
+@define-color hud_indigo      #7C69EF;
+@define-color hud_rose        #FF3366;
+@define-color hud_fg          #EAE6F5;
+@define-color hud_dim         #76708C;
+
 * {
-    font-family: sans-serif, "JetBrainsMono Nerd Font";
+    font-family: sans-serif, "JetBrainsMono Nerd Font", "Noto Sans Runic", "Noto Sans";
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     min-height: 0;
 }
 
 window#waybar {
-    background: transparent;
-    color: @tg_fg;
+    background-color: @hud_bg;
+    color: @hud_fg;
+    border-bottom: 1px solid @hud_border;
 }
 
-/* Tres islas flotantes con colores dinámicos de Matugen */
 .modules-left,
 .modules-center,
 .modules-right {
-    background-color: alpha(@tg_surface, 0.90);
-    border: 1px solid alpha(@tg_outline, 0.32);
-    border-radius: 11px;
-    padding: 3px 5px;
+    margin: 3px 6px;
 }
 
-/* Píldora de identidad 1000-7 */
-#custom-centipede {
-    font-family: sans-serif, "JetBrainsMono Nerd Font";
-    font-weight: 800;
-    color: #FFF1F4;
-    background-color: @tg_red;
-    border-radius: 7px;
-    padding: 2px 10px;
-    margin-right: 5px;
+/* Solo emblema Arch sobrio */
+#custom-arch {
+    background-color: @hud_slate;
+    color: @hud_soft_pill;
+    border: 1px solid @hud_border;
+    border-radius: 2px;
+    padding: 1px 12px 1px 8px;
+    margin-right: 4px;
+    font-size: 13px;
+    transition: all 0.2s ease;
 }
 
-#custom-centipede:hover {
-    background-color: shade(@tg_red, 1.12);
+#custom-arch:hover {
+    background-color: @hud_soft_pill;
+    color: #12101A;
 }
 
-/* Escritorios centrados */
+/* Escritorios: Runas Elder Futhark desaturadas */
 #workspaces {
-    padding: 0 2px;
+    background-color: @hud_box;
+    border: 1px solid @hud_border;
+    border-radius: 2px;
+    padding: 1px 3px;
+    margin-right: 4px;
 }
 
 #workspaces button {
-    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
-    font-size: 12px;
-    background: transparent;
-    color: alpha(@tg_muted, 0.55);
+    background-color: transparent;
+    color: #8E88A6;
     border: 1px solid transparent;
-    border-radius: 7px;
-    min-width: 22px;
-    padding: 2px 8px;
-    margin: 0 2px;
-    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    border-radius: 2px;
+    padding: 0 7px;
+    margin: 1px 2px;
+    font-size: 12px;
+    transition: all 0.2s ease;
 }
 
-#workspaces button label {
-    padding: 0;
-    margin: 0;
+#workspaces button.empty {
+    color: #4D4861;
 }
 
-/* Escritorios con ventanas abiertas (cian kakugan) */
 #workspaces button:not(.empty):not(.active) {
-    background-color: alpha(@tg_cyan, 0.08);
-    color: @tg_cyan;
-    border: 1px solid alpha(@tg_cyan, 0.22);
+    background-color: @hud_slate;
+    color: #C4BED9;
+    border-top: 1px solid #686185;
 }
 
-/* Escritorio activo (rojo ghoul) */
 #workspaces button.active {
-    background-color: alpha(@tg_red, 0.22);
-    color: @tg_red;
-    border: 1px solid alpha(@tg_red, 0.65);
+    background-color: @hud_soft_pill;
+    color: #12101A;
+    border: 1px solid #D2CCE6;
+}
+
+#workspaces button.urgent {
+    background-color: @hud_rose;
+    color: #FFFFFF;
 }
 
 #workspaces button:hover {
-    background-color: alpha(@tg_cyan, 0.18);
-    color: @tg_fg;
+    background-color: alpha(@hud_soft_pill, 0.25);
+    color: @hud_fg;
 }
 
-/* Isla Central */
+/* Ventana activa */
 #window {
-    color: @tg_fg;
-    padding: 2px 11px;
+    background-color: @hud_box;
+    color: @hud_fg;
+    border: 1px solid @hud_border;
+    border-left: 2px solid @hud_muted_lav;
+    border-radius: 2px;
+    padding: 1px 10px;
 }
 
+window#waybar.empty #window {
+    color: @hud_dim;
+    border-left-color: @hud_border;
+}
+
+/* Reloj táctico central sobrio */
 #clock {
-    color: @tg_cyan;
-    padding: 2px 11px;
-    border-left: 1px solid alpha(@tg_outline, 0.35);
+    background-color: @hud_slate;
+    color: @hud_fg;
+    border: 1px solid @hud_border;
+    border-radius: 2px;
+    padding: 1px 12px;
+    letter-spacing: 0.4px;
 }
 
-/* Isla Derecha */
+/* Telemetría y acciones derecha */
+#mpris,
 #cpu,
 #memory,
-#network {
-    padding: 2px 11px;
-    margin: 0 2px;
+#pulseaudio,
+#network,
+#custom-wallpaper,
+#custom-screenshot,
+#custom-power {
+    background-color: @hud_box;
+    border: 1px solid @hud_border;
+    border-radius: 2px;
+    padding: 1px 8px;
+    margin-left: 4px;
 }
 
-#pulseaudio {
-    padding: 2px 8px;
+#mpris {
+    border-color: #5A5373;
+    color: #DDD7F0;
 }
 
-#tray {
-    padding: 2px 7px;
-}
-
-#cpu,
-#network {
-    color: @tg_cyan;
+#cpu {
+    border-bottom: 2px solid @hud_amber;
 }
 
 #memory {
-    color: @tg_fg;
+    border-bottom: 2px solid @hud_emerald;
 }
 
 #pulseaudio {
-    color: @tg_red;
+    border-bottom: 2px solid @hud_muted_lav;
 }
 
 #pulseaudio.muted {
-    color: @tg_muted;
+    border-color: @hud_rose;
+    color: @hud_rose;
 }
 
-/* Botón de wallpaper y apagado */
+#network {
+    border-bottom: 2px solid @hud_indigo;
+}
+
 #custom-wallpaper {
-    background-color: alpha(@tg_cyan, 0.14);
-    color: @tg_cyan;
-    border-radius: 7px;
-    padding: 2px 9px;
-    margin-left: 5px;
-    margin-right: 4px;
-    transition: background-color 0.14s ease, color 0.14s ease;
+    color: @hud_muted_lav;
+    padding: 1px 8px;
+    transition: all 0.2s ease;
 }
 
 #custom-wallpaper:hover {
-    background-color: @tg_cyan;
-    color: #0B0E11;
+    background-color: @hud_soft_pill;
+    color: #12101A;
+}
+
+#custom-screenshot {
+    color: @hud_soft_pill;
+    padding: 1px 8px;
+    transition: all 0.2s ease;
+}
+
+#custom-screenshot:hover {
+    background-color: @hud_soft_pill;
+    color: #12101A;
 }
 
 #custom-power {
-    background-color: alpha(@tg_red, 0.18);
-    color: @tg_red;
-    border-radius: 7px;
-    padding: 2px 9px;
-    transition: background-color 0.14s ease, color 0.14s ease;
+    background-color: alpha(@hud_rose, 0.14);
+    color: @hud_rose;
+    border: 1px solid alpha(@hud_rose, 0.65);
+    padding: 1px 8px;
+    transition: all 0.2s ease;
 }
 
 #custom-power:hover {
-    background-color: @tg_red;
-    color: #FFF1F4;
+    background-color: @hud_rose;
+    color: #FFFFFF;
 }
 
 tooltip {
-    background-color: @tg_surface;
-    color: @tg_fg;
-    border: 1px solid @tg_red;
-    border-radius: 8px;
+    background-color: #14121C;
+    border: 1px solid @hud_border;
+    border-radius: 2px;
+    color: @hud_fg;
 }

@@ -1,135 +1,126 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
-  "margin-top": 7,
-  "margin-left": 9,
-  "margin-right": 9,
-  "spacing": 7,
+  "height": 28,
+  "spacing": 5,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
   "modules-left": [
-    "custom/centipede",
-    "hyprland/workspaces"
+    "custom/arch",
+    "hyprland/workspaces",
+    "hyprland/window"
   ],
   "modules-center": [
-    "hyprland/window",
     "clock"
   ],
   "modules-right": [
+    "mpris",
     "cpu",
     "memory",
     "pulseaudio",
     "network",
-    "tray",
     "custom/wallpaper",
+    "custom/screenshot",
     "custom/power"
   ],
-  "custom/centipede": {
-    "format": "1000−7",
-    "tooltip-format": "Abrir terminal (Ghostty)",
-    "on-click": "ghostty"
+  "custom/arch": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
   },
   "hyprland/workspaces": {
     "format": "{icon}",
-    "format-icons": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": "",
-      "6": "󰉋",
-      "7": "󰎇",
-      "8": "󰏘",
-      "default": "󰑓"
-    },
-    "persistent-workspaces": {
-      "*": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ]
-    },
-    "sort-by": "number",
-    "all-outputs": false,
-    "show-special": false,
     "on-click": "activate",
-    "tooltip": false
+    "all-outputs": true,
+    "sort-by-number": true,
+    "persistent-workspaces": {
+      "*": 8
+    },
+    "format-icons": {
+      "1": "ᚠ",
+      "2": "ᚢ",
+      "3": "ᚦ",
+      "4": "ᚨ",
+      "5": "ᚱ",
+      "6": "ᚲ",
+      "7": "ᚷ",
+      "8": "ᚹ",
+      "default": "ᛟ"
+    }
   },
   "hyprland/window": {
-    "format": "{class}",
-    "max-length": 26,
+    "format": "{}",
+    "max-length": 34,
     "separate-outputs": true,
     "rewrite": {
+      "": "󰣇  Escritorio",
+      "(.*) — Brave": "  $1",
+      "(.*) - Brave": "  $1",
       "brave-browser": "  Brave",
       "Brave-browser": "  Brave",
-      "com.mitchellh.ghostty": "󰆍  Ghostty",
-      "ghostty": "󰆍  Ghostty",
+      "com.mitchellh.ghostty": "  Ghostty",
       "discord": "  Discord",
       "Spotify": "  Spotify",
-      "spotify": "  Spotify",
-      "steam": "  Steam",
-      "vlc": "󰕼  VLC",
-      "org.gnome.Loupe": "󰋩  Fotos",
-      "org.openrgb.OpenRGB": "󰌌  OpenRGB",
-      "": "󰣇  Escritorio"
+      "steam": "  Steam"
     }
   },
   "clock": {
-    "format": "󰥔  {:%H:%M}  ·  {:%a %d %b}",
-    "interval": 30,
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "calendar": {
-      "mode": "month",
-      "weeks-pos": "right",
-      "format": {
-        "months": "<span color='#F4F4F8'><b>{}</b></span>",
-        "days": "<span color='#B8C0CC'>{}</span>",
-        "weeks": "<span color='#58DFFF'><b>S{}</b></span>",
-        "weekdays": "<span color='#58DFFF'><b>{}</b></span>",
-        "today": "<span color='#C51F4D'><b><u>{}</u></b></span>"
-      }
+    "format": "<span color='#A69EC4'>CLK</span> <span color='#5A5470'>//</span> {:%a %d %b <span color='#5A5470'>//</span> <b>%H:%M</b>}",
+    "format-alt": "<span color='#B5AED1'>SYS</span> <span color='#5A5470'>//</span> {:%Y-%m-%d <span color='#5A5470'>//</span> <b>%H:%M:%S</b>}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  },
+  "mpris": {
+    "format": "{player_icon} {title} <span color='#8C86A3'>· {artist}</span>",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "max-length": 30,
+    "player-icons": {
+      "default": "▶",
+      "spotify": ""
+    },
+    "status-icons": {
+      "paused": "⏸"
     }
   },
   "cpu": {
-    "format": "  {usage}%",
-    "interval": 2
+    "interval": 2,
+    "format": "<span color='#FFB84D'></span> {usage}%",
+    "tooltip": true
   },
   "memory": {
-    "format": "  {used:0.1f}G",
-    "interval": 4
+    "interval": 3,
+    "format": "<span color='#3DDC97'></span> {used:0.1f}G",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G ({percentage}%)"
   },
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 mute",
+    "format": "<span color='#A69EC4'>{icon}</span> {volume}%",
+    "format-muted": "<span color='#FF3366'>󰖁</span> MUTE",
     "format-icons": {
       "default": [
-        "󰕿",
-        "󰖀",
-        "󰕾"
+        "",
+        "",
+        ""
       ]
     },
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "scroll-step": 5
   },
   "network": {
-    "format-wifi": "󰖩  {essid}",
-    "format-ethernet": "󰈀  eth",
-    "format-disconnected": "󰖪  off",
-    "tooltip-format": "{ifname}\n{ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
-    "interval": 3
-  },
-  "tray": {
-    "icon-size": 15,
-    "spacing": 7
+    "interval": 2,
+    "format-ethernet": "<span color='#7C69EF'>󰈀</span> {ifname} <span color='#8C86A3'>↓{bandwidthDownBytes}</span>",
+    "format-wifi": "<span color='#7C69EF'></span> {essid} ({signalStrength}%)",
+    "format-disconnected": "<span color='#FF3366'>󰌙</span> OFFLINE",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}"
   },
   "custom/wallpaper": {
     "format": "󰸉",
     "tooltip-format": "Cambiar wallpaper (awww + Matugen)",
     "on-click": "~/.local/bin/cycle-wallpaper.sh"
+  },
+  "custom/screenshot": {
+    "format": "󰹑",
+    "tooltip-format": "Captura de pantalla",
+    "on-click": "grim -g \"$(slurp)\" - | wl-copy"
   },
   "custom/power": {
     "format": "⏻",
