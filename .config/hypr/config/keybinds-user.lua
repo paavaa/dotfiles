@@ -138,7 +138,7 @@ end, { description = "Mostrar/ocultar escritorio" })
 
 
 -- Captura de pantalla con Satty
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[mkdir -p "$HOME/Imágenes/Screenshots" && FILE="$HOME/Imágenes/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png" && grim -g "$(slurp -d)" "$FILE" && wl-copy < "$FILE" && notify-send "Captura lista" "Copiada al portapapeles y guardada"]]), {
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[mkdir -p "$HOME/Imágenes/Screenshots" && FILE="$HOME/Imágenes/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png" && grim -g "$(slurp -d)" "$FILE" && wl-copy < "$FILE"]]), {
     description = "Captura de región silenciosa"
 })
 
