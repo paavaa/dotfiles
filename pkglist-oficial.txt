@@ -1,4 +1,5 @@
 7zip
+alsa-utils
 amd-ucode
 ark
 awww
@@ -18,11 +19,13 @@ git
 gobject-introspection-runtime
 grim
 grub
+gwenview
 hyprland
 hyprpolkitagent
 inter-font
 jq
 kio-extras
+less
 lib32-gamemode
 lib32-mangohud
 lib32-vulkan-radeon
@@ -49,6 +52,7 @@ pavucontrol
 pipewire
 pipewire-alsa
 pipewire-pulse
+python-evdev
 python-pipx
 qt5-wayland
 qt6-imageformats

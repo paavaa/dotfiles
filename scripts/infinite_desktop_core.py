@@ -32,7 +32,6 @@ PROTECTED_APPS = ['brave-browser', 'chromium', 'chromium-browser', 'google-chrom
 lock = threading.Lock()
 super_pressed=False; alt_pressed=False; ctrl_pressed=False; btn_left=False
 acc_x=0.0; acc_y=0.0
-frame_held_hidden=False  # último estado notificado a quickshell (evita spam de llamadas ipc)
 
 # Variables para arrastre de ventanas
 window_drag_active = False
@@ -50,19 +49,6 @@ def read_inverted():
             return f.read().strip() == 'inverse'
     except:
         return False
-
-def notify_quickshell_hold(state):
-    """Avisa a quickshell (IpcHandler target='frame') que esconda/muestre
-    el marco. No bloqueante: se lanza en su propio hilo para no meter
-    latencia en el loop de lectura de teclado. Silenciosa si quickshell
-    no está corriendo (p.ej. durante un reload)."""
-    try:
-        subprocess.run(
-            ['qs', 'ipc', 'call', 'frame', 'setHeldHidden', 'true' if state else 'false'],
-            capture_output=True, timeout=1.0
-        )
-    except Exception:
-        pass
 
 def get_monitor_bounds():
     try:
@@ -139,8 +125,6 @@ def windows_overlap_horizontally(bounds1, bounds2):
 def windows_overlap_vertically(bounds1, bounds2):
     return not (bounds1['bottom'] <= bounds2['top'] or bounds1['top'] >= bounds2['bottom'])
 
-
-
 def pan_other_windows(excluded_addr, dx, dy, workspace_id):
     """Mueve todas las ventanas EXCEPTO la especificada en un solo batch"""
     if dx == 0 and dy == 0:
@@ -168,7 +152,6 @@ def get_monitor_center():
     except:
         pass
     return 960, 540
-
 
 def monitor_window_drag():
     """Monitorea si se esta arrastrando una ventana y aplica empuje en bordes"""
@@ -239,7 +222,6 @@ def monitor_window_drag():
         except Exception as e:
             time.sleep(0.1)
 
-
 def move_active_window(direction):
     """Mueve la ventana activa KEY_MOVE_STEP px en la direccion indicada.
     Si toca el borde del monitor, empuja las demas ventanas en sentido contrario."""
@@ -293,7 +275,6 @@ def move_active_window(direction):
     except Exception as e:
         print(f"Error en move_active_window: {e}", flush=True)
 
-
 def classify_device(path):
     """Devuelve 'mouse', 'keyboard' o None segun las capacidades reales del dispositivo,
     sin importar el nombre/marca. Esto es lo que permite que funcione con cualquier
@@ -324,7 +305,6 @@ def classify_device(path):
 
     return None
 
-
 def scan_devices():
     keyboards, mice = [], []
     for path in list_devices():
@@ -335,10 +315,8 @@ def scan_devices():
             keyboards.append(path)
     return keyboards, mice
 
-
 def kbd_reader_device(path):
     """Lee eventos de UN teclado especifico. Se lanza un hilo por cada teclado detectado."""
-    global super_pressed, alt_pressed, ctrl_pressed, frame_held_hidden
     try:
         fd = open(path, 'rb')
     except Exception:
@@ -357,7 +335,6 @@ def kbd_reader_device(path):
         if value == 2:
             continue
 
-        notify_state = None
         with lock:
             if code in (KEY_LEFTMETA, KEY_RIGHTMETA):
                 super_pressed = (value == 1)
@@ -367,22 +344,11 @@ def kbd_reader_device(path):
                 ctrl_pressed = (value == 1)
 
             combo = super_pressed and alt_pressed
-            if combo != frame_held_hidden:
-                frame_held_hidden = combo
-                notify_state = combo
-
-        # La llamada IPC (subprocess) se hace FUERA del lock y en su
-        # propio hilo: qs ipc call puede tardar unos ms y no queremos
-        # bloquear la lectura de eventos ni a otros hilos de teclado
-        # esperando el mismo lock.
-        if notify_state is not None:
-            threading.Thread(target=notify_quickshell_hold, args=(notify_state,), daemon=True).start()
 
     try:
         fd.close()
     except Exception:
         pass
-
 
 def mouse_reader_device(path):
     """Lee eventos de UN mouse especifico. Se lanza un hilo por cada mouse detectado."""
@@ -424,7 +390,6 @@ def mouse_reader_device(path):
         fd.close()
     except Exception:
         pass
-
 
 _active_kbd_threads = {}
 _active_mouse_threads = {}

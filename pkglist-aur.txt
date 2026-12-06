@@ -1,5 +1,5 @@
 brave-bin
-quickshell-git
 ttf-comfortaa
+vscodium-bin
 yay-bin
 yay-bin-debug

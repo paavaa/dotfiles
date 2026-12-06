@@ -1,5 +1,4 @@
 -- Personal settings migrated from the previous hyprland.lua and hyprland-gui.lua.
--- Loaded after Serpantinum's default settings so these values take precedence.
 
 -- Cursor settings previously managed by HyprMod.
 hl.env("XCURSOR_THEME", "breeze_cursors")
@@ -91,5 +90,3 @@ hl.window_rule({
 })
 hl.window_rule({ match = { class = "^(zoom)$" }, float = true })
 
--- Avoid animations on QuickShell surfaces (includes Serpantinum's shell surfaces where applicable).
-hl.layer_rule({ match = { namespace = "^(quickshell)$" }, no_anim = true })
