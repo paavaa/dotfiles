@@ -317,6 +317,7 @@ def scan_devices():
 
 def kbd_reader_device(path):
     """Lee eventos de UN teclado especifico. Se lanza un hilo por cada teclado detectado."""
+    global super_pressed, alt_pressed, ctrl_pressed
     try:
         fd = open(path, 'rb')
     except Exception:
@@ -343,7 +344,6 @@ def kbd_reader_device(path):
             elif code in (KEY_LEFTCTRL, KEY_RIGHTCTRL):
                 ctrl_pressed = (value == 1)
 
-            combo = super_pressed and alt_pressed
 
     try:
         fd.close()
