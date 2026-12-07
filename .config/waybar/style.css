@@ -122,10 +122,7 @@ window#waybar.empty #window {
 
 /* Telemetría y acciones derecha */
 #mpris,
-#cpu,
-#memory,
 #pulseaudio,
-#network,
 #custom-wallpaper,
 #custom-screenshot,
 #custom-power {
@@ -141,14 +138,6 @@ window#waybar.empty #window {
     color: #DDD7F0;
 }
 
-#cpu {
-    border-bottom: 2px solid @hud_amber;
-}
-
-#memory {
-    border-bottom: 2px solid @hud_emerald;
-}
-
 #pulseaudio {
     border-bottom: 2px solid @hud_muted_lav;
 }
@@ -156,10 +145,6 @@ window#waybar.empty #window {
 #pulseaudio.muted {
     border-color: @hud_rose;
     color: @hud_rose;
-}
-
-#network {
-    border-bottom: 2px solid @hud_indigo;
 }
 
 #custom-wallpaper {

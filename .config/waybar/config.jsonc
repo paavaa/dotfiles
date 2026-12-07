@@ -16,10 +16,7 @@
   ],
   "modules-right": [
     "mpris",
-    "cpu",
-    "memory",
     "pulseaudio",
-    "network",
     "custom/wallpaper",
     "custom/screenshot",
     "custom/power"
@@ -82,16 +79,6 @@
       "paused": "⏸"
     }
   },
-  "cpu": {
-    "interval": 2,
-    "format": "<span color='#FFB84D'></span> {usage}%",
-    "tooltip": true
-  },
-  "memory": {
-    "interval": 3,
-    "format": "<span color='#3DDC97'></span> {used:0.1f}G",
-    "tooltip-format": "{used:0.1f}G / {total:0.1f}G ({percentage}%)"
-  },
   "pulseaudio": {
     "format": "<span color='#A69EC4'>{icon}</span> {volume}%",
     "format-muted": "<span color='#FF3366'>󰖁</span> MUTE",
@@ -104,13 +91,6 @@
     },
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "scroll-step": 5
-  },
-  "network": {
-    "interval": 2,
-    "format-ethernet": "<span color='#7C69EF'>󰈀</span> {ifname} <span color='#8C86A3'>↓{bandwidthDownBytes}</span>",
-    "format-wifi": "<span color='#7C69EF'></span> {essid} ({signalStrength}%)",
-    "format-disconnected": "<span color='#FF3366'>󰌙</span> OFFLINE",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}"
   },
   "custom/wallpaper": {
     "format": "󰸉",
