@@ -8,8 +8,7 @@
   "margin-right": 0,
   "modules-left": [
     "custom/arch",
-    "hyprland/workspaces",
-    "hyprland/window"
+    "hyprland/workspaces"
   ],
   "modules-center": [
     "clock"
@@ -27,45 +26,34 @@
     "on-click": "rofi -show drun"
   },
   "hyprland/workspaces": {
-    "format": "{icon}",
+    "format": "{name}",
+    "tooltip": false,
     "on-click": "activate",
     "all-outputs": true,
     "sort-by-number": true,
     "persistent-workspaces": {
       "*": 8
-    },
-    "format-icons": {
-      "1": "ᚠ",
-      "2": "ᚢ",
-      "3": "ᚦ",
-      "4": "ᚨ",
-      "5": "ᚱ",
-      "6": "ᚲ",
-      "7": "ᚷ",
-      "8": "ᚹ",
-      "default": "ᛟ"
-    }
-  },
-  "hyprland/window": {
-    "format": "{}",
-    "max-length": 34,
-    "separate-outputs": true,
-    "rewrite": {
-      "": "󰣇  Escritorio",
-      "(.*) — Brave": "  $1",
-      "(.*) - Brave": "  $1",
-      "brave-browser": "  Brave",
-      "Brave-browser": "  Brave",
-      "com.mitchellh.ghostty": "  Ghostty",
-      "discord": "  Discord",
-      "Spotify": "  Spotify",
-      "steam": "  Steam"
     }
   },
   "clock": {
-    "format": "<span color='#A69EC4'>CLK</span> <span color='#5A5470'>//</span> {:%a %d %b <span color='#5A5470'>//</span> <b>%H:%M</b>}",
-    "format-alt": "<span color='#B5AED1'>SYS</span> <span color='#5A5470'>//</span> {:%Y-%m-%d <span color='#5A5470'>//</span> <b>%H:%M:%S</b>}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    "format": "{0:%a %d %b}   <b>{0:%H:%M}</b>",
+    "format-alt": "{0:%d %b %Y}   <b>{0:%H:%M:%S}</b>",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#EAE6F5'><b>{}</b></span>",
+        "days": "<span color='#B5AED1'>{}</span>",
+        "weekdays": "<span color='#A69EC4'><b>{}</b></span>",
+        "today": "<span background='#B5AED1' color='#12101A'><b> {} </b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
   "mpris": {
     "format": "{player_icon} {title} <span color='#8C86A3'>· {artist}</span>",
