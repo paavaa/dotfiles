@@ -38,7 +38,5 @@ setwall() {
         echo "Uso: setwall /ruta/al/wallpaper"
         return 1
     fi
-    local WALL_PATH="$(realpath "$1")"
-    ln -sf "$WALL_PATH" "$HOME/.config/rofi/current_wallpaper.jpg"
-    matugen image "$WALL_PATH"
+    "$HOME/.local/bin/cycle-wallpaper.sh" "$1"
 }

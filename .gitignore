@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.bak*
 .config/hypr/hyprmod/active_profile
+.config/rofi/current_wallpaper.jpg
