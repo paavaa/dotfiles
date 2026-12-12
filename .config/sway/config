@@ -1,0 +1,185 @@
+### Variables ##################################################################
+set $mod     Mod4
+set $term    ghostty
+set $scripts ~/.config/sway/scripts
+
+font pango:JetBrains Mono 10
+
+### Pantalla ###################################################################
+output DP-1 mode 1920x1080@164.966Hz position 0 0 scale 1
+seat seat0 xcursor_theme breeze_cursors 16
+
+### Entrada ####################################################################
+input type:keyboard {
+    xkb_layout us
+    xkb_variant intl
+    xkb_numlock enabled
+    repeat_delay 180
+    repeat_rate 60
+}
+
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt disabled
+}
+
+focus_follows_mouse no
+
+### Apariencia #################################################################
+gaps inner 10
+gaps outer 10
+default_border pixel 2
+default_floating_border pixel 2
+
+client.focused          #00FA9A  #00FA9A  #000000  #00FA9A    #00FA9A
+client.focused_inactive #444444  #444444  #ffffff  #444444    #444444
+client.focused          #6F00FF  #6F00FF  #ffffff  #6F00FF    #6F00FF
+client.urgent           #e01b24  #e01b24  #ffffff  #e01b24    #e01b24
+
+# Desenfoque de fondo (SwayFX)
+# blur enable
+# blur_xray disable
+# blur_passes 4
+# blur_radius 6
+
+# for_window [app_id=".*"] opacity 0.95
+# for_window [class=".*"]  opacity 0.95
+
+### Reglas de ventana ##########################################################
+for_window [app_id="org.gnome.Calculator"]            floating enable
+for_window [app_id="gnome-calculator"]                floating enable
+for_window [app_id="galculator"]                      floating enable
+for_window [app_id="blueman-manager"]                 floating enable
+for_window [app_id="org.gnome.Nautilus"]              floating enable
+for_window [app_id="xdg-desktop-portal.*"]            floating enable
+for_window [app_id="firefox" title="^Picture-in-Picture$"] floating enable
+for_window [class="zoom"]                             floating enable
+for_window [app_id="zoom"]                            floating enable
+
+for_window [class="steam" title="^notificationtoasts"] floating enable, sticky enable
+no_focus   [class="steam" title="^notificationtoasts"]
+
+### Atajos: aplicaciones #######################################################
+bindsym $mod+Insert exec $term
+bindsym $mod+h      exec sh -c 'command -v brave-browser >/dev/null && exec brave-browser || exec firefox'
+bindsym $mod+e      exec thunar
+bindsym $mod+s      exec sh -c 'command -v spotify-launcher >/dev/null && exec spotify-launcher || { command -v spotify >/dev/null && exec spotify || exec flatpak run com.spotify.Client; }'
+bindsym $mod+u      exec ~/.config/rofi/launchers/type-2/launcher.sh
+bindsym $mod+d      floating toggle
+
+### Atajos: sesión #############################################################
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m '¿Salir de sway? Se cerrará tu sesión de Wayland.' -B 'Sí, salir' 'swaymsg exit'
+
+### Atajos: ventanas ###########################################################
+floating_modifier $mod normal
+
+bindsym $mod+q           kill
+bindsym $mod+Shift+f     floating toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space       focus mode_toggle
+bindsym $mod+f           fullscreen toggle
+
+bindsym $mod+Prior       exec $scripts/maximize-toggle.sh
+bindsym $mod+Mod1+f      exec $scripts/maximize-toggle.sh
+bindsym $mod+Next        exec $scripts/minimize-toggle.sh
+
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+bindsym $mod+a focus parent
+
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Mod1+Left   move left
+bindsym $mod+Mod1+Down   move down
+bindsym $mod+Mod1+Up     move up
+bindsym $mod+Mod1+Right  move right
+
+bindsym $mod+Ctrl+Left  resize shrink width 30px
+bindsym $mod+Ctrl+Down  resize grow height 30px
+bindsym $mod+Ctrl+Up    resize shrink height 30px
+bindsym $mod+Ctrl+Right resize grow width 30px
+
+mode "resize" {
+    bindsym Left  resize shrink width 10px
+    bindsym Down  resize grow height 10px
+    bindsym Up    resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym h resize shrink width 10px
+    bindsym j resize grow height 10px
+    bindsym k resize shrink height 10px
+    bindsym l resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+### Atajos: escritorios ########################################################
+bindsym Ctrl+F1 workspace number 1
+bindsym Ctrl+F2 workspace number 2
+bindsym Ctrl+F3 workspace number 3
+bindsym Ctrl+F4 workspace number 4
+bindsym Ctrl+F5 workspace number 5
+bindsym Ctrl+F6 workspace number 6
+bindsym Ctrl+F7 workspace number 7
+bindsym Ctrl+F8 workspace number 8
+
+bindsym Ctrl+Shift+F1 move container to workspace number 1
+bindsym Ctrl+Shift+F2 move container to workspace number 2
+bindsym Ctrl+Shift+F3 move container to workspace number 3
+bindsym Ctrl+Shift+F4 move container to workspace number 4
+bindsym Ctrl+Shift+F5 move container to workspace number 5
+bindsym Ctrl+Shift+F6 move container to workspace number 6
+bindsym Ctrl+Shift+F7 move container to workspace number 7
+bindsym Ctrl+Shift+F8 move container to workspace number 8
+
+bindsym $mod+z       exec $scripts/ws-step.sh prev
+bindsym $mod+x       exec $scripts/ws-step.sh next
+bindsym $mod+Shift+z exec $scripts/ws-step.sh move-prev
+bindsym $mod+Shift+x exec $scripts/ws-step.sh move-next
+
+bindsym $mod+Shift+d exec $scripts/toggle-desktop.sh
+
+### Atajos: capturas ###########################################################
+bindsym Print        exec $scripts/screenshot.sh copy
+bindsym $mod+Shift+s exec $scripts/screenshot.sh save
+
+### Atajos: audio y multimedia #################################################
+bindsym --locked XF86AudioMute         exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute      exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86AudioLowerVolume  exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioRaiseVolume  exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioPlay         exec playerctl play-pause
+bindsym --locked XF86AudioPause        exec playerctl play-pause
+bindsym --locked XF86AudioPrev         exec playerctl previous
+bindsym --locked XF86AudioNext         exec playerctl next
+
+### Autostart ##################################################################
+exec env XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland XCURSOR_THEME=breeze_cursors XCURSOR_SIZE=16 dbus-update-activation-environment --all
+
+exec $scripts/polkit-agent.sh
+exec awww-daemon
+exec mako
+exec waybar --config "$HOME/.config/waybar/config-sway.jsonc"
+exec pipewire
+exec sh -c 'command -v autotiling >/dev/null 2>&1 && exec autotiling'
+
+include /etc/sway/config.d/*
+# layer_effects "waybar" blur enable;
+output * color_profile icc /home/talentless/.config/sway/icc/vibrance-1.65.icc

@@ -1,6 +1,6 @@
 @import "colors.css";
 
-@define-color hud_bar         alpha(@tg_surface, 0.82);
+@define-color hud_bar         alpha(@tg_surface, 1.0);
 @define-color hud_border      #3E3A52;
 @define-color hud_muted_lav   #A69EC4;
 @define-color hud_soft_pill   #B5AED1;
@@ -16,9 +16,9 @@
 }
 
 window#waybar {
-    background-color: rgba(11, 10, 17, 0.93);
+    background-color: rgba(11, 10, 17, 1.0);
     color: @hud_fg;
-    border-bottom: 1px solid alpha(@hud_border, 0.45);
+    border-bottom: 1px solid alpha(@hud_border, 1.0);
 }
 
 .modules-left,
@@ -168,7 +168,7 @@ window#waybar {
 }
 
 tooltip {
-    background-color: rgba(20, 18, 28, 0.96);
+    background-color: rgba(20, 18, 28, 1.0);
     border: 1px solid @hud_border;
     border-radius: 2px;
     color: @hud_fg;

@@ -7,10 +7,10 @@
  **/
 
 * {
-    background:     #222D32FF;
-    background-alt: #29353BFF;
-    foreground:     #B8C2C6FF;
-    selected:       #00BCD4FF;
-    active:         #21FF90FF;
-    urgent:         #FF4B60FF;
+    background:     #222D32ff;
+    background-alt: #29353Bff;
+    foreground:     #B8C2C6ff;
+    selected:       #00BCD4ff;
+    active:         #21FF90ff;
+    urgent:         #FF4B60ff;
 }

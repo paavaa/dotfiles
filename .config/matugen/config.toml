@@ -16,4 +16,4 @@ output_path = "~/.config/rofi/launchers/type-2/shared/colors.rasi"
 [templates.ghostty]
 input_path = '~/.config/matugen/templates/ghostty-colors'
 output_path = '~/.config/ghostty/themes/Matugen'
-post_hook = 'pkill -SIGUSR2 ghostty || true'
+# post_hook = 'pkill -SIGUSR2 ghostty || true'

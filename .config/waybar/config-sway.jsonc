@@ -1,0 +1,88 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 5,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [
+    "custom/void",
+    "sway/workspaces"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "clock",
+    "pulseaudio",
+    "custom/wallpaper",
+    "custom/screenshot"
+  ],
+  "custom/void": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "~/.config/sway/scripts/launcher.sh"
+  },
+  "sway/workspaces": {
+    "format": "{name}",
+    "tooltip": false,
+    "all-outputs": true,
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": []
+    }
+  },
+  "clock": {
+    "format": "{0:%a %d %b}   <b>{0:%H:%M}</b>",
+    "format-alt": "{0:%d %b %Y}   <b>{0:%H:%M:%S}</b>",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#EAE6F5'><b>{}</b></span>",
+        "days": "<span color='#B5AED1'>{}</span>",
+        "weekdays": "<span color='#A69EC4'><b>{}</b></span>",
+        "today": "<span background='#B5AED1' color='#12101A'><b> {} </b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+  "mpris": {
+    "format": "{player_icon} {title} <span color='#8C86A3'>· {artist}</span>",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "max-length": 30,
+    "player-icons": {
+      "default": "▶",
+      "spotify": ""
+    },
+    "status-icons": {
+      "paused": "⏸"
+    }
+  },
+  "pulseaudio": {
+    "format": "<span color='#A69EC4'>vol</span> {volume}%",
+    "format-muted": "<span color='#FF3366'>vol</span> mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+  "custom/wallpaper": {
+    "format": "󰸉",
+    "tooltip-format": "Cambiar wallpaper (awww + Matugen)",
+    "on-click": "~/.local/bin/cycle-wallpaper.sh"
+  },
+  "custom/screenshot": {
+    "format": "󰹑",
+    "tooltip-format": "Captura de pantalla",
+    "on-click": "~/.config/sway/scripts/screenshot.sh copy"
+  }
+}
