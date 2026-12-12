@@ -20,12 +20,11 @@
   "custom/void": {
     "format": "",
     "tooltip": false,
-    "on-click": "rofi -show drun"
+    "on-click": "~/.config/sway/scripts/launcher.sh"
   },
   "sway/workspaces": {
     "format": "{name}",
     "tooltip": false,
-    "disable-scroll": false,
     "all-outputs": true,
     "persistent-workspaces": {
       "1": [],
@@ -58,11 +57,22 @@
       "on-scroll-down": "shift_down"
     }
   },
+  "mpris": {
+    "format": "{player_icon} {title} <span color='#8C86A3'>· {artist}</span>",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "max-length": 30,
+    "player-icons": {
+      "default": "▶",
+      "spotify": ""
+    },
+    "status-icons": {
+      "paused": "⏸"
+    }
+  },
   "pulseaudio": {
     "format": "<span color='#A69EC4'>vol</span> {volume}%",
     "format-muted": "<span color='#FF3366'>vol</span> mute",
-    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "on-click-right": "pavucontrol",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },
   "custom/wallpaper": {
@@ -73,6 +83,6 @@
   "custom/screenshot": {
     "format": "󰹑",
     "tooltip-format": "Captura de pantalla",
-    "on-click": "grim -g \"$(slurp)\" - | wl-copy"
+    "on-click": "~/.config/sway/scripts/screenshot.sh copy"
   }
 }
