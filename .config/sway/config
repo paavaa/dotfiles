@@ -1,6 +1,6 @@
 ### Variables ##################################################################
 set $mod     Mod4
-set $term    ghostty
+set $term env GTK_IM_MODULE=simple ghostty
 set $scripts ~/.config/sway/scripts
 
 font pango:JetBrains Mono 10
@@ -33,7 +33,7 @@ focus_follows_mouse no
 
 ### Apariencia #################################################################
 gaps inner 10
-gaps outer 10
+gaps outer 7
 default_border pixel 2
 default_floating_border pixel 2
 
@@ -64,6 +64,8 @@ for_window [app_id="zoom"]                            floating enable
 
 for_window [class="steam" title="^notificationtoasts"] floating enable, sticky enable
 no_focus   [class="steam" title="^notificationtoasts"]
+
+exec dbus-update-activation-environment --all
 
 ### Atajos: aplicaciones #######################################################
 bindsym $mod+Insert exec $term
