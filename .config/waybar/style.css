@@ -1,219 +1,176 @@
 @import "colors.css";
 
-@define-color hud_bg          alpha(@tg_surface, 0.88);
-@define-color hud_box         #16141F;
-@define-color hud_slate       #232030;
+@define-color hud_bar         alpha(@tg_surface, 0.82);
 @define-color hud_border      #3E3A52;
 @define-color hud_muted_lav   #A69EC4;
 @define-color hud_soft_pill   #B5AED1;
-@define-color hud_amber       #FFB84D;
-@define-color hud_emerald     #3DDC97;
-@define-color hud_indigo      #7C69EF;
 @define-color hud_rose        #FF3366;
 @define-color hud_fg          #EAE6F5;
-@define-color hud_dim         #76708C;
+@define-color hud_dim         #635D7A;
 
 * {
-    font-family: sans-serif, "JetBrainsMono Nerd Font", "Noto Sans Runic", "Noto Sans";
-    font-size: 11px;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 11.5px;
     font-weight: 700;
     min-height: 0;
 }
 
 window#waybar {
-    background-color: @hud_bg;
+    background-color: rgba(11, 10, 17, 0.93);
     color: @hud_fg;
-    border-bottom: 1px solid @hud_border;
+    border-bottom: 1px solid alpha(@hud_border, 0.45);
 }
 
 .modules-left,
 .modules-center,
 .modules-right {
-    margin: 3px 6px;
+    margin: 2px 10px;
 }
 
-/* Solo emblema Arch sobrio */
-#custom-arch {
-    background-color: @hud_slate;
-    color: @hud_soft_pill;
-    border: 1px solid @hud_border;
-    border-radius: 2px;
-    padding: 1px 12px 1px 8px;
-    margin-right: 4px;
-    font-size: 13px;
-    transition: all 0.2s ease;
-}
-
-#custom-arch:hover {
-    background-color: @hud_soft_pill;
-    color: #12101A;
-}
-
-/* Escritorios: Runas Elder Futhark desaturadas */
-#workspaces {
-    background-color: @hud_box;
-    border: 1px solid @hud_border;
-    border-radius: 2px;
-    padding: 1px 3px;
-    margin-right: 4px;
-}
-
-#workspaces button {
-    background-color: transparent;
-    color: #8E88A6;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    font-family: "JetBrainsMono Nerd Font", sans-serif;
-    padding: 0 8px;
-    margin: 1px 2px;
-    font-size: 11.5px;
-    transition: all 0.2s ease;
-}
-
-#workspaces button.empty {
-    color: #4D4861;
-}
-
-#workspaces button:not(.empty):not(.active) {
-    background-color: @hud_slate;
-    color: #C4BED9;
-    border-top: 1px solid #686185;
-}
-
-#workspaces button.active {
-    background-color: @hud_soft_pill;
-    color: #12101A;
-    border: 1px solid #D2CCE6;
-}
-
-#workspaces button.urgent {
-    background-color: @hud_rose;
-    color: #FFFFFF;
-}
-
-#workspaces button:hover {
-    background-image: none;
-    background-color: transparent;
-    box-shadow: none;
-    text-shadow: none;
-    color: #8E88A6;
-    border: 1px solid transparent;
-    transition: none;
-}
-
-#workspaces button.empty:hover {
-    background-image: none;
-    background-color: transparent;
-    box-shadow: none;
-    text-shadow: none;
-    color: #4D4861;
-    border: 1px solid transparent;
-}
-
-#workspaces button:not(.empty):not(.active):hover {
-    background-image: none;
-    background-color: @hud_slate;
-    box-shadow: none;
-    text-shadow: none;
-    color: #C4BED9;
-    border: 1px solid transparent;
-    border-top: 1px solid #686185;
-}
-
-#workspaces button.active:hover {
-    background-image: none;
-    background-color: @hud_soft_pill;
-    box-shadow: none;
-    text-shadow: none;
-    color: #12101A;
-    border: 1px solid #D2CCE6;
-}
-
-/* Isla central de fecha y hora */
-#clock {
-    background-color: @hud_slate;
-    color: @hud_fg;
-    border: 1px solid @hud_border;
-    border-radius: 2px;
-    font-family: "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 11.5px;
-    padding: 1px 14px;
-    letter-spacing: 0.3px;
-}
-
-/* Telemetría y acciones derecha */
+/* Todos los módulos planos sobre la misma franja */
+#custom-void,
+#custom-arch,
+#workspaces,
+#mode,
+#scratchpad,
+#window,
+#clock,
 #mpris,
 #pulseaudio,
 #custom-wallpaper,
 #custom-screenshot,
 #custom-power {
-    background-color: @hud_box;
-    border: 1px solid @hud_border;
-    border-radius: 2px;
-    margin-left: 4px;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 2px 8px;
+    margin: 0;
 }
 
-#mpris {
-    padding: 1px 10px;
-    border-color: #5A5373;
-    color: #DDD7F0;
+/* Icono izquierdo */
+#custom-void,
+#custom-arch {
+    color: @hud_soft_pill;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    padding-left: 2px;
+    padding-right: 10px;
 }
 
-#pulseaudio {
-    padding: 1px 9px;
+/* Escritorios planos (1..8) sin recuadros ni hover */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    background-color: transparent;
+    background-image: none;
+    color: #D896FF;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 2px 7px;
+    margin: 0 1px;
+    transition: none;
+}
+
+#workspaces button.empty {
+    color: @hud_dim;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #FFFFFF;
     border-bottom: 2px solid @hud_muted_lav;
 }
 
-#pulseaudio.muted {
-    border-color: @hud_rose;
+#workspaces button.urgent {
     color: @hud_rose;
+}
+
+#workspaces button:hover {
+    background-color: transparent;
+    background-image: none;
+    color: #D896FF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.empty:hover {
+    background-color: transparent;
+    background-image: none;
+    color: @hud_dim;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.focused:hover,
+#workspaces button.active:hover {
+    background-color: transparent;
+    background-image: none;
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Indicadores dinámicos de Sway (solo aparecen si se usan) */
+#mode {
+    color: @hud_rose;
+}
+
+#scratchpad {
+    color: @hud_muted_lav;
+}
+
+/* Reloj y fecha centrales */
+#clock {
+    color: @hud_fg;
+    letter-spacing: 0.3px;
+}
+
+/* Multimedia y audio */
+#mpris {
+    color: #DDD7F0;
+    padding-right: 12px;
+}
+
+#pulseaudio {
+    color: @hud_fg;
+}
+
+#pulseaudio.muted {
+    color: @hud_rose;
+}
+
+/* Botones de acción a la derecha sin contenedores */
+#custom-wallpaper,
+#custom-screenshot,
+#custom-power {
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    padding: 2px 7px;
 }
 
 #custom-wallpaper {
     color: @hud_muted_lav;
-    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 13px;
-    padding: 1px 9px;
-    transition: all 0.2s ease;
-}
-
-#custom-wallpaper:hover {
-    background-color: @hud_soft_pill;
-    color: #12101A;
 }
 
 #custom-screenshot {
     color: @hud_soft_pill;
-    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 13px;
-    padding: 1px 9px;
-    transition: all 0.2s ease;
-}
-
-#custom-screenshot:hover {
-    background-color: @hud_soft_pill;
-    color: #12101A;
 }
 
 #custom-power {
-    background-color: alpha(@hud_rose, 0.14);
     color: @hud_rose;
-    border: 1px solid alpha(@hud_rose, 0.65);
-    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 13px;
-    padding: 1px 9px;
-    transition: all 0.2s ease;
-}
-
-#custom-power:hover {
-    background-color: @hud_rose;
-    color: #FFFFFF;
+    padding-right: 2px;
 }
 
 tooltip {
-    background-color: #14121C;
+    background-color: rgba(20, 18, 28, 0.96);
     border: 1px solid @hud_border;
-    border-radius: 3px;
+    border-radius: 2px;
     color: @hud_fg;
 }
 
