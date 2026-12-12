@@ -182,4 +182,5 @@ exec sh -c 'command -v autotiling >/dev/null 2>&1 && exec autotiling'
 
 include /etc/sway/config.d/*
 # layer_effects "waybar" blur enable;
-output * color_profile icc /home/talentless/.config/sway/icc/vibrance-1.65.icc
+output * color_profile icc /home/talentless/.config/sway/icc/extreme-2.20.icc
+exec ddcutil setvcp 10 60
