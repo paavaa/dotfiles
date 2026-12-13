@@ -12,10 +12,11 @@
   ],
   "modules-center": [],
   "modules-right": [
-    "clock",
-    "pulseaudio",
+    "keyboard-state",
     "custom/wallpaper",
-    "custom/screenshot"
+    "custom/screenshot",
+    "pulseaudio",
+    "clock"
   ],
   "custom/void": {
     "format": "",
@@ -84,5 +85,13 @@
     "format": "󰹑",
     "tooltip-format": "Captura de pantalla",
     "on-click": "~/.config/sway/scripts/screenshot.sh copy"
+  },
+  "keyboard-state": {
+    "capslock": true,
+    "format": "{icon}",
+    "format-icons": {
+      "locked": "󰘶",
+      "unlocked": "󰘶"
+    }
   }
 }
