@@ -60,49 +60,30 @@ def is_floating_app(v):
 def apply_focus_border(sock, vid=None):
     if not BORDER_SHADER.exists():
         return
-    cur = sock.get_focused_view()
-    if not cur:
-        return
     if not vid:
+        cur = sock.get_focused_view()
+        if not cur:
+            return
         vid = cur.get("id")
     if not vid:
         return
-
-    is_fs = bool(cur.get("fullscreen"))
-    if not is_fs:
-        g = cur.get("geometry") or {}
-        if g.get("x") == 0 and g.get("y") == 0 and g.get("width", 0) >= 1920 and g.get("height", 0) >= 1080:
-            is_fs = True
-
     try:
         prev = int(FOCUS_STATE.read_text().strip())
     except Exception:
         prev = None
+    if prev == vid:
+        return
 
     from wayfire.extra.wpe import WPE
     wpe = WPE(sock)
     no_border = BORDER_SHADER.parent / "no-border"
-
-    def clear_border(target_id):
-        if not target_id:
-            return
+    if prev:
         try:
             if no_border.exists():
-                wpe.set_view_shader(target_id, str(no_border))
-            wpe.unset_view_shader(target_id)
+                wpe.set_view_shader(prev, str(no_border))
+            wpe.unset_view_shader(prev)
         except Exception:
             pass
-
-    if is_fs:
-        clear_border(prev)
-        clear_border(vid)
-        FOCUS_STATE.unlink(missing_ok=True)
-        return
-
-    if prev == vid:
-        return
-
-    clear_border(prev)
     try:
         wpe.set_view_shader(vid, str(BORDER_SHADER))
     except Exception:
