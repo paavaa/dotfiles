@@ -29,13 +29,13 @@ input {
 
 
 cursor {
-    xcursor-theme "breeze_cursors"
-    xcursor-size 12
+    xcursor-theme "breeze_cursors_sm"
+    xcursor-size 20
 }
 
 environment {
-    XCURSOR_THEME "breeze_cursors"
-    XCURSOR_SIZE "12"
+    XCURSOR_THEME "breeze_cursors_sm"
+    XCURSOR_SIZE "20"
 }
 
 output "DP-1" {
