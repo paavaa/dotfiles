@@ -1,0 +1,3 @@
+export XDG_CURRENT_DESKTOP=wayfire
+export XDG_SESSION_TYPE=wayland
+export WLR_RENDERER=gles2
