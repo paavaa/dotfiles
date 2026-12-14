@@ -1,0 +1,54 @@
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "intl"
+        }
+        repeat-delay 180
+        repeat-rate 60
+        numlock
+    }
+    mouse {
+        accel-profile "flat"
+        accel-speed 0.0
+    }
+}
+
+output "DP-1" {
+    mode "1920x1080@164.966"
+    scale 1.0
+    shader {
+        preset "saturation" amount=2.0
+    }
+}
+
+layout {
+    gaps 10
+    focus-ring {
+        width 2
+        active-color "#6F00FF"
+        inactive-color "#444444"
+    }
+}
+
+binds {
+    Mod+Insert { spawn "env" "GTK_IM_MODULE=simple" "ghostty"; }
+    Mod+H { spawn "brave-browser"; }
+    Mod+U { spawn "/home/talentless/.config/rofi/launchers/type-2/launcher.sh"; }
+
+    Mod+Q { close-window; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { toggle-window-floating; }
+
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+
+    Ctrl+F1 { focus-workspace 1; }
+    Ctrl+F2 { focus-workspace 2; }
+    Ctrl+F3 { focus-workspace 3; }
+    Ctrl+F4 { focus-workspace 4; }
+
+    Mod+Shift+E { quit; }
+}
