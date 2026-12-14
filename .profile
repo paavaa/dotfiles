@@ -1,2 +1,4 @@
 export XDG_CURRENT_DESKTOP=niri
 export XDG_SESSION_TYPE=wayland
+export XCURSOR_THEME=breeze_cursors
+export XCURSOR_SIZE=12

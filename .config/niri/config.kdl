@@ -27,9 +27,15 @@ input {
     }
 }
 
+
 cursor {
     xcursor-theme "breeze_cursors"
-    xcursor-size 16
+    xcursor-size 12
+}
+
+environment {
+    XCURSOR_THEME "breeze_cursors"
+    XCURSOR_SIZE "12"
 }
 
 output "DP-1" {
@@ -58,9 +64,7 @@ spawn-at-startup "dbus-update-activation-environment" "--all"
 spawn-at-startup "pipewire"
 spawn-at-startup "mako"
 spawn-at-startup "/home/talentless/.config/sway/scripts/polkit-agent.sh"
-spawn-at-startup "swaybg" "-i" "/home/talentless/Imágenes/Wallpapers/55.jpeg" "-m" "fill"
 spawn-at-startup "ddcutil" "setvcp" "10" "60"
-spawn-at-startup "sh" "-c" "waybar -c ${HOME}/.config/waybar/config-sway.jsonc"
 
 window-rule {
     match app-id=r#"^(org\.gnome\.Calculator|gnome-calculator|galculator|blueman-manager|org\.gnome\.Nautilus|zoom|xdg-desktop-portal.*)$"#
@@ -157,6 +161,6 @@ spawn-at-startup "dbus-update-activation-environment" "--all"
 spawn-at-startup "pipewire"
 spawn-at-startup "mako"
 spawn-at-startup "/home/talentless/.config/sway/scripts/polkit-agent.sh"
-spawn-at-startup "swaybg" "-i" "/home/talentless/Imágenes/Wallpapers/55.jpeg" "-m" "fill"
 spawn-at-startup "ddcutil" "setvcp" "10" "60"
+spawn-at-startup "swaybg" "-i" "/home/talentless/Imágenes/Wallpapers/55.jpeg" "-m" "fill"
 spawn-at-startup "waybar" "-c" "/home/talentless/.config/waybar/config-niri.jsonc"
