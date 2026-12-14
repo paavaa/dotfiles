@@ -1,0 +1,19 @@
+#version 300 es
+@builtin_ext@
+@builtin@
+
+precision mediump float;
+
+uniform sampler2D in_tex;
+out vec4 out_color;
+in mediump vec2 uvpos;
+uniform float progress;
+
+void main()
+{
+    if (uvpos.x < 0.0025 || uvpos.x > 0.9975 || uvpos.y < 0.004 || uvpos.y > 0.996) {
+        out_color = vec4(0.616, 0.306, 0.867, 1.0);
+    } else {
+        out_color = get_pixel(uvpos);
+    }
+}

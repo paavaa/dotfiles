@@ -1,0 +1,15 @@
+#version 300 es
+@builtin_ext@
+@builtin@
+
+precision mediump float;
+
+uniform sampler2D in_tex;
+out vec4 out_color;
+in mediump vec2 uvpos;
+uniform float progress;
+
+void main()
+{
+    out_color = get_pixel(uvpos);
+}

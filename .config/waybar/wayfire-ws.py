@@ -12,7 +12,7 @@ def get_ws_state(sock):
     ws = out.get("workspace", {})
     cur = int(ws.get("x", 0)) + 1
     total = int(ws.get("grid_width", 8))
-    out_id = out.get("id", 1)
+    out_id = int(out.get("id", 1))
     geom = out.get("geometry", {})
     ow = int(geom.get("width", 1920)) or 1920
 
@@ -21,7 +21,7 @@ def get_ws_state(sock):
         for v in sock.list_views():
             if not v.get("mapped") or v.get("minimized"):
                 continue
-            if v.get("role") != "toplevel":
+            if v.get("role") != "toplevel" and v.get("type") != "toplevel":
                 continue
             g = v.get("geometry", {})
             cx = int(g.get("x", 0)) + int(g.get("width", 0)) // 2
@@ -36,10 +36,10 @@ def get_ws_state(sock):
 def goto_ws(sock, target_1based):
     _, total, out_id, _ = get_ws_state(sock)
     nxt = max(0, min(total - 1, target_1based - 1))
-    if hasattr(sock, "set_workspace"):
-        sock.set_workspace(nxt, 0, out_id)
-    else:
-        sock.send_json({"method": "vswitch/set-workspace", "data": {"x": nxt, "y": 0, "output-id": out_id}})
+    sock.send_json({
+        "method": "vswitch/set-workspace",
+        "data": {"x": nxt, "y": 0, "output-id": out_id},
+    })
 
 def step_ws(sock, delta):
     cur, total, _, _ = get_ws_state(sock)

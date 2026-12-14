@@ -6,7 +6,7 @@ ice_cyan = { color = "#58DFFF", blend = false }
 [templates.waybar]
 input_path = '~/.config/matugen/templates/waybar.css'
 output_path = '~/.config/waybar/colors.css'
-post_hook = 'pkill -SIGUSR2 waybar'
+post_hook = 'pkill -SIGUSR2 waybar || setsid waybar -c /home/talentless/.config/waybar/config-wayfire.jsonc >/dev/null 2>&1 &'
 
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi-colors.rasi"

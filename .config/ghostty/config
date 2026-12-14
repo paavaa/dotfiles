@@ -2,13 +2,11 @@
 font-size = 10
 
 # Window Configuration
-window-decoration = false
 window-padding-x = 12
 window-padding-y = 12
 background-opacity = 1.0
 background-blur-radius = 32
 gtk-titlebar = false
-gtk-single-instance = true
 
 # Cursor Configuration
 cursor-style = block
@@ -37,3 +35,6 @@ shell-integration-features = cursor,sudo,title
 
 # Matugen theme
 theme = Matugen
+window-decoration = server
+gtk-single-instance = false
+keybind = super+q=unbind
