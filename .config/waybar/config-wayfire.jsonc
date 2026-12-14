@@ -1,0 +1,161 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 5,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [
+    "custom/void",
+    "custom/ws1",
+    "custom/ws2",
+    "custom/ws3",
+    "custom/ws4",
+    "custom/ws5",
+    "custom/ws6",
+    "custom/ws7",
+    "custom/ws8"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "keyboard-state",
+    "custom/wallpaper",
+    "custom/screenshot",
+    "pulseaudio",
+    "clock"
+  ],
+  "custom/void": {
+    "format": "\uf32e",
+    "tooltip": false,
+    "on-click": "~/.config/sway/scripts/launcher.sh"
+  },
+  "clock": {
+    "format": "{0:%a %d %b}   <b>{0:%H:%M}</b>",
+    "format-alt": "{0:%d %b %Y}   <b>{0:%H:%M:%S}</b>",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#EAE6F5'><b>{}</b></span>",
+        "days": "<span color='#B5AED1'>{}</span>",
+        "weekdays": "<span color='#A69EC4'><b>{}</b></span>",
+        "today": "<span background='#B5AED1' color='#12101A'><b> {} </b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+  "mpris": {
+    "format": "{player_icon} {title} <span color='#8C86A3'>\u00b7 {artist}</span>",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "max-length": 30,
+    "player-icons": {
+      "default": "\u25b6",
+      "spotify": "\uf1bc"
+    },
+    "status-icons": {
+      "paused": "\u23f8"
+    }
+  },
+  "pulseaudio": {
+    "format": "<span color='#A69EC4'>vol</span> {volume}%",
+    "format-muted": "<span color='#FF3366'>vol</span> mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+  "custom/wallpaper": {
+    "format": "\udb83\ude09",
+    "tooltip-format": "Cambiar wallpaper (awww + Matugen)",
+    "on-click": "~/.local/bin/cycle-wallpaper.sh"
+  },
+  "custom/screenshot": {
+    "format": "\udb83\ude51",
+    "tooltip-format": "Captura de pantalla",
+    "on-click": "~/.config/sway/scripts/screenshot.sh copy"
+  },
+  "keyboard-state": {
+    "capslock": true,
+    "format": "{icon}",
+    "format-icons": {
+      "locked": "\udb81\ude36",
+      "unlocked": "\udb81\ude36"
+    }
+  },
+  "custom/ws1": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 1",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 1",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws2": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 2",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 2",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws3": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 3",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 3",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws4": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 4",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 4",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws5": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 5",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 5",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws6": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 6",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 6",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws7": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 7",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 7",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  },
+  "custom/ws8": {
+    "exec": "python3 /home/talentless/.config/waybar/wayfire-ws.py 8",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "python3 /home/talentless/.config/waybar/wayfire-ws.py --goto 8",
+    "on-scroll-up": "python3 /home/talentless/.config/waybar/wayfire-ws.py --prev",
+    "on-scroll-down": "python3 /home/talentless/.config/waybar/wayfire-ws.py --next"
+  }
+}

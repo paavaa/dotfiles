@@ -198,3 +198,33 @@ tooltip label {
 #keyboard-state label.locked {
     color: #D896FF;
 }
+
+
+/* Wayfire workspaces */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4,
+#custom-ws5, #custom-ws6, #custom-ws7, #custom-ws8 {
+    background-color: transparent;
+    background-image: none;
+    color: #D896FF;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 2px 13px;
+    margin: 0 1px;
+    transition: none;
+}
+
+#custom-ws1 { margin-left: 2px; }
+#custom-ws8 { margin-right: 2px; }
+
+#custom-ws1.empty, #custom-ws2.empty, #custom-ws3.empty, #custom-ws4.empty,
+#custom-ws5.empty, #custom-ws6.empty, #custom-ws7.empty, #custom-ws8.empty {
+    color: @hud_dim;
+}
+
+#custom-ws1.focused, #custom-ws2.focused, #custom-ws3.focused, #custom-ws4.focused,
+#custom-ws5.focused, #custom-ws6.focused, #custom-ws7.focused, #custom-ws8.focused {
+    color: #FFFFFF;
+    border-bottom: 2px solid @hud_muted_lav;
+}
