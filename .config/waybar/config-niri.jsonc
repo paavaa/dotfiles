@@ -80,6 +80,6 @@
     }
   },
   "niri/workspaces": {
-    "format": "{name}"
+    "format": "{index}"
   }
 }
