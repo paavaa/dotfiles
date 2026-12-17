@@ -1,0 +1,9 @@
+window-rule {
+    match app-id=r#"^(org\.gnome\.Calculator|gnome-calculator|galculator|blueman-manager|org\.gnome\.Nautilus|zoom|xdg-desktop-portal.*)$"#
+    open-floating true
+}
+
+window-rule {
+    match title=r#"^Picture-in-Picture$"#
+    open-floating true
+}
