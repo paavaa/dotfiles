@@ -1,6 +1,5 @@
 @import "colors.css";
 
-@define-color hud_bar         alpha(@tg_surface, 1.0);
 @define-color hud_border      #3E3A52;
 @define-color hud_muted_lav   #A69EC4;
 @define-color hud_soft_pill   #B5AED1;
@@ -29,17 +28,11 @@ window#waybar {
 
 /* Todos los módulos planos sobre la misma franja */
 #custom-void,
-#custom-arch,
 #workspaces,
-#mode,
-#scratchpad,
-#window,
 #clock,
-#mpris,
 #pulseaudio,
 #custom-wallpaper,
-#custom-screenshot,
-#custom-power {
+#custom-screenshot {
     background-color: transparent;
     background-image: none;
     border: none;
@@ -50,8 +43,7 @@ window#waybar {
 }
 
 /* Icono izquierdo */
-#custom-void,
-#custom-arch {
+#custom-void {
     color: @hud_soft_pill;
     font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
@@ -118,43 +110,21 @@ window#waybar {
 }
 
 #workspaces button.empty:hover {
-    background-color: transparent;
-    background-image: none;
     color: @hud_dim;
-    box-shadow: none;
-    text-shadow: none;
 }
 
 #workspaces button.focused:hover,
 #workspaces button.active:hover {
-    background-color: transparent;
-    background-image: none;
     color: #FFFFFF;
-    box-shadow: none;
-    text-shadow: none;
 }
 
-/* Indicadores dinámicos de Sway (solo aparecen si se usan) */
-#mode {
-    color: @hud_rose;
-}
-
-#scratchpad {
-    color: @hud_muted_lav;
-}
-
-/* Reloj y fecha centrales */
+/* Reloj y fecha */
 #clock {
     color: @hud_fg;
     letter-spacing: 0.3px;
 }
 
-/* Multimedia y audio */
-#mpris {
-    color: #DDD7F0;
-    padding-right: 12px;
-}
-
+/* Audio */
 #pulseaudio {
     color: @hud_fg;
 }
@@ -165,8 +135,7 @@ window#waybar {
 
 /* Botones de acción a la derecha sin contenedores */
 #custom-wallpaper,
-#custom-screenshot,
-#custom-power {
+#custom-screenshot {
     font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
     padding: 2px 7px;
@@ -178,11 +147,6 @@ window#waybar {
 
 #custom-screenshot {
     color: @hud_soft_pill;
-}
-
-#custom-power {
-    color: @hud_rose;
-    padding-right: 2px;
 }
 
 tooltip {
@@ -210,10 +174,9 @@ tooltip label {
 #keyboard-state label {
     font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
-    color: #635D7A;
+    color: @hud_dim;
 }
 
 #keyboard-state label.locked {
     color: #D896FF;
 }
-

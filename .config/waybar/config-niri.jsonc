@@ -19,7 +19,7 @@
     "clock"
   ],
   "custom/void": {
-    "format": "\uf32e",
+    "format": "",
     "tooltip": false,
     "on-click": "~/.config/sway/scripts/launcher.sh"
   },
@@ -43,18 +43,6 @@
       "on-scroll-down": "shift_down"
     }
   },
-  "mpris": {
-    "format": "{player_icon} {title} <span color='#8C86A3'>\u00b7 {artist}</span>",
-    "format-paused": "{status_icon} <i>{title}</i>",
-    "max-length": 30,
-    "player-icons": {
-      "default": "\u25b6",
-      "spotify": "\uf1bc"
-    },
-    "status-icons": {
-      "paused": "\u23f8"
-    }
-  },
   "pulseaudio": {
     "format": "<span color='#A69EC4'>vol</span> {volume}%",
     "format-muted": "<span color='#FF3366'>vol</span> mute",
@@ -62,12 +50,12 @@
     "scroll-step": 5
   },
   "custom/wallpaper": {
-    "format": "\udb83\ude09",
+    "format": "󰸉",
     "tooltip-format": "Cambiar wallpaper (awww + Matugen)",
     "on-click": "~/.local/bin/cycle-wallpaper.sh"
   },
   "custom/screenshot": {
-    "format": "\udb83\ude51",
+    "format": "󰹑",
     "tooltip-format": "Captura de pantalla",
     "on-click": "~/.config/sway/scripts/screenshot.sh copy"
   },
@@ -75,8 +63,8 @@
     "capslock": true,
     "format": "{icon}",
     "format-icons": {
-      "locked": "\udb81\ude36",
-      "unlocked": "\udb81\ude36"
+      "locked": "󰘶",
+      "unlocked": "󰘶"
     }
   },
   "niri/workspaces": {
