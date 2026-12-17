@@ -34,4 +34,13 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#E01B24,bold'
 # Rutas de archivos existentes (/etc/..., ~/dotfiles) -> Azul eléctrico subrayado
 ZSH_HIGHLIGHT_STYLES[path]='fg=#2E8BFF,underline'
 
+# Historial persistente
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+# Sugerencias basadas en el historial
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
