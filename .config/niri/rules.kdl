@@ -7,3 +7,11 @@ window-rule {
     match title=r#"^Picture-in-Picture$"#
     open-floating true
 }
+
+window-rule {
+    match app-id=r#"ghostty"#
+    background-effect {
+        blur true
+        xray false
+    }
+}
