@@ -41,7 +41,7 @@ environment {
 }
 
 output "DP-1" {
-    mode "1920x1080@164.966"
+    mode "2560x1440@200.000"
     scale 1.0
     position x=0 y=0
     shader {
