@@ -10,8 +10,8 @@ workspace "8"
 input {
     keyboard {
         xkb {
-            layout "us"
-            variant "intl"
+            layout "us,bg"
+            variant "intl,phonetic"
         }
         repeat-delay 180
         repeat-rate 60

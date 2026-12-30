@@ -10,7 +10,7 @@ binds {
     Mod+Q { close-window; }
     Mod+Shift+F { toggle-window-floating; }
     Mod+D { toggle-window-floating; }
-    Mod+Space { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
     Mod+F { fullscreen-window; }
     Mod+Page_Up { maximize-column; }
     Mod+Page_Down { spawn "/home/talentless/.config/niri/minimize-toggle.sh"; }
@@ -74,6 +74,10 @@ binds {
     XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+
+    // Teclado
+    Mod+Space repeat=false { switch-layout "next"; }
+
 
     // Vista general y salir
     Mod+O { toggle-overview; }

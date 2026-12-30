@@ -13,6 +13,7 @@
   "modules-center": [],
   "modules-right": [
     "keyboard-state",
+    "niri/language",
     "custom/wallpaper",
     "custom/screenshot",
     "pulseaudio",
@@ -66,6 +67,12 @@
       "locked": "󰘶",
       "unlocked": "󰘶"
     }
+  },
+  "niri/language": {
+    "format-en": "<span color='#A69EC4'>US</span>",
+    "format-bg": "<span color='#D896FF'>BG</span>",
+    "tooltip-format": "{long}",
+    "on-click": "biri msg action switch-layout next"
   },
   "niri/workspaces": {
     "format": "{index}"

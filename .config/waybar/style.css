@@ -32,7 +32,8 @@ window#waybar {
 #clock,
 #pulseaudio,
 #custom-wallpaper,
-#custom-screenshot {
+#custom-screenshot,
+#language {
     background-color: transparent;
     background-image: none;
     border: none;
@@ -179,4 +180,10 @@ tooltip label {
 
 #keyboard-state label.locked {
     color: #D896FF;
+}
+
+/* Distribución de teclado (US / BG) */
+#language {
+    color: @hud_fg;
+    padding: 2px 7px;
 }
